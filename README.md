@@ -10,7 +10,7 @@ Built for and tested on a Xiaomi Watch 2 (Wear OS, API 34, 466 × 466 round disp
 
 ## The design
 
-- **A buffer, not a dial.** Line 1 is the time on the current-line band. Lines 2 to 4 are calls: `date("Wed 23 Dec")`, `temp(29) batt(86)`, and `next("title")` with `at("time")` for the next calendar event. A missing value reads `null`.
+- **A buffer, not a dial.** Line 1 is the time on the current-line band. Lines 2 to 4 are calls: `date("Wed 23 Dec")`, `temp(28.5) batt(86)`, and `next("title")` with `at("time")` for the next calendar event. A missing value reads `null`.
 - **One point of attention.** Ma no Iro keeps its seed colour for the cursor, so the cursor after the time is the only vivid thing on the face. It blinks with the seconds.
 - **Shortcuts on the edge.** Up to five discs sit on a rail along the lower arc, where a thumb reaches them. Each opens an app and carries a line icon drawn in the palette, so every shortcut looks the same whatever the app.
 - **Lines that open things.** Tapping the date or the temperature opens the weather app. Tapping the event opens the calendar.
@@ -50,7 +50,7 @@ This builds the face, installs it and makes it the active face. See the [face no
 
 - The temperature comes from Xiaomi Weather only, and the shortcut targets include Xiaomi’s own apps. On another watch the temperature reads `null` and some shortcuts will not open.
 - The layout is made for a 466 × 466 round display.
-- The face is a debug build under a placeholder package name. It is not in the Play Store.
+- The face is not in the Play Store. You build and install it yourself.
 
 ## Licence
 

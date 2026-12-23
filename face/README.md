@@ -10,7 +10,7 @@ A digital Wear OS face in [Ma no Iro](https://github.com/ken-kuro/ma-no-iro), dr
 | --- | --- |
 | 1 | The time. The cursor is lit on even seconds. |
 | 2 | `date("Wed 23 Dec")` |
-| 3 | `temp(28) batt(98)`: the current temperature from Xiaomi Weather and the watch battery. |
+| 3 | `temp(28.5) batt(98)`: the current temperature from Xiaomi Weather and the watch battery. The decimal is shown as received, and a reading ending in `.0` is shown whole. |
 | 4 | `next("title")` on up to three lines, then `at("time")`: the next calendar event. |
 
 A missing value reads `null`. Tapping line 2 or 3 opens the weather app, and tapping the event opens the calendar. Up to five discs on the lower arc open apps. The design was agreed as mockups in [design/faces.html](../design/faces.html), written by `tools/gen-design-board.py`.
@@ -27,6 +27,14 @@ The script checks that the face matches the palette, builds it, installs it and 
 If `adb devices` does not list the watch while wireless debugging is on, run `sh tools/watch-connect.sh`. It finds the watch’s address with `dns-sd` and connects to it.
 
 Settings are kept across an update. To see a changed default, uninstall the face first.
+
+### Release build
+
+A release build is signed with your own key, which stays outside the repository. Create a key once with `keytool`, then write `keystore.properties` in the repository root with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`. Both files are ignored by git.
+
+    sh tools/face-install.sh release
+
+A debug build and a release build are signed differently, so uninstall one before installing the other.
 
 ## Customize
 
@@ -45,7 +53,7 @@ To add an app, add it to `tools/udewa_apps.py` with its package and a line glyph
 
 ## Remove
 
-    adb uninstall dev.udewa.face
+    adb uninstall io.github.kenkuro.udewa
 
 ## Generated files
 

@@ -99,15 +99,19 @@ LONG_ENOUGH = f"(textLength({T}) > 60)"
 ANY_OK = "(" + " || ".join(slash_ok(p) for p in (3, 4, 5, 6)) + ")"
 VALID = f"{LONG_ENOUGH} && {ANY_OK}"
 NEGATIVE = f'(subText({T}, 0, 1) == "-")'
-# "-0.x" truncates to zero, which is shown without a sign.
-NEGATIVE_ZERO = f'(subText({T}, 0, 3) == "-0.")'
+NEGATIVE_ZERO = f'(subText({T}, 0, 5) == "-0.0/")'
 SIGN = f'({NEGATIVE} && !{NEGATIVE_ZERO}) ? "−" : ""'
 
 
 def digits():
+    """The reading as received, with its decimal. A reading ending in .0 is shown whole.
+    The Watch Face Format cannot round, so the decimal is kept instead of cut."""
     expression = '""'
+    start = f"{NEGATIVE} ? 1 : 0"
     for p in (6, 5, 4, 3):
-        expression = f"({slash_ok(p)} ? subText({T}, {NEGATIVE} ? 1 : 0, {p - 2}) : {expression})"
+        whole = f'(subText({T}, {p - 1}, {p}) == "0")'
+        shown = f"({whole} ? subText({T}, {start}, {p - 2}) : subText({T}, {start}, {p}))"
+        expression = f"({slash_ok(p)} ? {shown} : {expression})"
     return expression
 
 
