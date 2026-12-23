@@ -10,10 +10,10 @@ A digital Wear OS face in [Ma no Iro](https://github.com/ken-kuro/ma-no-iro), dr
 | --- | --- |
 | 1 | The time. The cursor is lit on even seconds. |
 | 2 | `date("Wed 23 Dec")` |
-| 3, 4 | The readings, one line or two. `temp(28.5)` is the current temperature from Xiaomi Weather: the decimal is shown as received, and a reading ending in `.0` is shown whole. `batt`, `steps` and `bpm` are the watch’s own battery level, step count and heart rate. |
+| 3, 4 | The readings, one line or two. `temp(28.5)` is the current temperature from Xiaomi Weather: the decimal is shown as received, and a reading ending in `.0` is shown whole. `batt`, `steps` and `bpm` are the watch’s own battery level, step count and heart rate. `kcal` and `stand` are calories and hours stood, from Mi Fitness, shown as received. |
 | last | `next("title")`, then `at("time")`: the next calendar event. The title has up to three lines, or two under two lines of readings. |
 
-A missing value reads `null`. Tapping the date opens the weather app, and tapping the event opens the calendar. Two to five discs on the lower arc open apps. The design was agreed as mockups in [design/faces.html](../design/faces.html), written by `tools/gen-design-board.py`.
+A missing value reads `null`. Tapping the date opens the weather app, and tapping the event opens the calendar. A tap on a readings line opens the app of its first reading that has one: the weather for `temp`, Mi Fitness’s activity page for `steps`, `kcal` and `stand`, and its heart rate page for `bpm`. A line with only `batt` opens the weather. Two to five discs on the lower arc open apps. The design was agreed as mockups in [design/faces.html](../design/faces.html), written by `tools/gen-design-board.py`.
 
 ## Install
 
@@ -50,13 +50,14 @@ Long-press the face and open its settings.
 - **Readings.** What lines 3 and 4 show:
   - Essentials (default): `temp batt`
   - Day: `temp batt`, then `steps bpm`
-  - Activity: `steps bpm`, then `batt`
+  - Workout: `bpm kcal`, then `steps batt`
+  - Desk: `stand batt`, then `steps`
   - Battery: `batt`
 - **Blinking cursor.** Off leaves the cursor lit.
 - **Line numbers.** Off removes the gutter.
 - **Event in always-on.** Off hides the event when the screen dims.
 
-The temperature is fixed to Xiaomi Weather and the event to the next calendar event; neither is chosen on the watch. `temp(null)` means Xiaomi Weather’s text was missing or not in the form the face expects.
+The temperature is fixed to Xiaomi Weather, calories and standing hours to Mi Fitness, and the event to the next calendar event; none is chosen on the watch. `temp(null)` means Xiaomi Weather’s text was missing or not in the form the face expects.
 
 Sets are tables in the source, so the watch’s settings stay short. To change a set or add one, edit `SETS` in `tools/udewa_apps.py` or `READING_SETS` in `tools/udewa_readings.py` and run `tools/gen-face.py`. To add an app, add it to `APPS` with its package and a line glyph, and also run `tools/gen-face-icons.py`. [AGENTS.md](../AGENTS.md) walks through rebuilding the face for another watch.
 
@@ -79,7 +80,7 @@ The face is drawn as an editor buffer, so it uses the palette’s editor roles d
 | Ground | `base` |
 | Band behind the time | `hl_med` |
 | Time | `text` |
-| Function names: `date`, `temp`, `batt`, `steps`, `bpm`, `next`, `at` | `function` |
+| Function names: `date`, `temp`, `batt`, `steps`, `bpm`, `kcal`, `stand`, `next`, `at` | `function` |
 | Strings: the date, the event | `string` |
 | Numbers: the readings | `special` |
 | `null`, for a missing value | `keyword` |
@@ -105,10 +106,11 @@ Two points depart from Ma no Iro as written.
 | --- | --- |
 | ![Kuromurasaki always-on](screenshots/kuromurasaki-ambient.png) | ![Byakuroku always-on](screenshots/byakuroku-ambient.png) |
 
-- The watch’s editor has four pages: Flavor, Shortcuts, Readings and the options. Turning the crown steps through the five shortcut sets and the four readings sets, and the face follows each time, including the event moving down a line and its number changing from 4 to 5.
+- The watch’s editor has four pages: Flavor, Shortcuts, Readings and the options. Turning the crown steps through the five shortcut sets and the five readings sets, and the face follows each time, including the event moving down a line and its number changing from 4 to 5.
 - The Day readings on the real face in both flavors, in active and always-on mode, with live steps and heart rate.
 - A disc tap opens its app (Maps, from the Daily set). In an earlier build with one page per disc, each of the thirteen apps opened.
-- Tapping the date opens Xiaomi Weather, and tapping the event opens the calendar.
+- Taps in every readings set: the date and a `temp` line open Xiaomi Weather, `bpm kcal` opens Mi Fitness’s heart rate page, the other fitness lines open its activity page, a `batt` line opens the weather, and the event opens the calendar, including on its first line.
+- Calories and standing hours show live values in the Workout and Desk sets.
 
 The editor is the watch’s own, so some of it cannot be changed from here:
 
@@ -119,6 +121,7 @@ The editor is the watch’s own, so some of it cannot be changed from here:
 Not yet checked on this layout:
 
 - A day with no event.
+- The Workout and Desk sets in always-on mode and in Byakuroku.
 
 An event title too long for its lines is cut with `...` and keeps its closing `")`. This was checked with three lines under one line of readings and with two lines under two.
 

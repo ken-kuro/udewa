@@ -7,6 +7,8 @@
     <string name="flavor_byakuroku">Byakuroku</string>
     <string name="slot_weather">Weather</string>
     <string name="slot_event">Event</string>
+    <string name="slot_kcal">Calories</string>
+    <string name="slot_stand">Standing</string>
     <string name="shortcuts_label">Shortcuts</string>
     <string name="readings_label">Readings</string>
     <string name="set_daily">Daily</string>
@@ -16,7 +18,8 @@
     <string name="set_minimal">Minimal</string>
     <string name="readings_essentials">Essentials</string>
     <string name="readings_day">Day</string>
-    <string name="readings_activity">Activity</string>
+    <string name="readings_workout">Workout</string>
+    <string name="readings_desk">Desk</string>
     <string name="readings_battery">Battery</string>
     <string name="option_blink">Blinking cursor</string>
     <string name="option_lineNumbers">Line numbers</string>

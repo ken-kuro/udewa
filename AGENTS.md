@@ -7,7 +7,7 @@ Udewa is a Wear OS watch face in the Ma no Iro palette, drawn as an editor buffe
 | Path | What it is |
 | --- | --- |
 | `tools/udewa_apps.py` | `APPS`: each shortcut app (name, launch target, icon glyph). `SETS`: the rows of shortcuts the wearer chooses between. |
-| `tools/udewa_readings.py` | `READINGS`: each reading (word, source, sample, when it has a value). `READING_SETS`: what lines 3 and 4 show. |
+| `tools/udewa_readings.py` | `READINGS`: each reading (word, source, sample, when it has a value, what a tap opens). `READING_SETS`: what lines 3 and 4 show. |
 | `tools/gen-face.py` | Writes the face from the tables and Ma no Iro's `palette.json`. `--check` fails if the committed face is out of date. |
 | `tools/gen-face-icons.py` | Renders the glyphs in `APPS` to the white PNGs the face tints. Needs Chrome. |
 | `tools/gen-design-board.py` | Writes `design/faces.html`, mockups from the same tables. |
@@ -28,7 +28,7 @@ Never edit these by hand; they are generated: `face/src/main/res/raw/watchface.x
 
 1. Connect the watch over ADB and run `sh tools/watch-survey.sh`. Note the display size, the launchable apps and the data sources.
 2. **Shortcuts.** For each app the owner wants, make sure `APPS` has an entry whose target is a package, or `package/activity`, from the survey. Remove entries for apps the watch lacks. A new app needs a line glyph on a 24 unit grid, stroke only, in the style of the others. Then edit `SETS`: two to five apps each, the first set is the default.
-3. **Readings.** `[BATTERY_PERCENT]`, `[STEP_COUNT]` and `[HEART_RATE]` are built into the format and need nothing from the watch. The temperature is the one wired-in source: `XIAOMI_WEATHER` in `gen-face.py`, read by the expressions under "Xiaomi Weather reading". On a watch without Xiaomi Weather, either drop `temp` from `READING_SETS`, or point the slot at that watch's weather source from the survey and rewrite those expressions for the text it sends. Find out what a source sends before relying on it; do not guess its format.
+3. **Readings.** `[BATTERY_PERCENT]`, `[STEP_COUNT]` and `[HEART_RATE]` are built into the format and need nothing from the watch. A reading can also come from an app's data source in the survey, given as `package/service`; its short text is shown as received when it is six characters or fewer, so it suits sources that send a plain number, as Mi Fitness's calories and standing hours do. Find out what a source sends before relying on it; do not guess its format. The temperature is the exception: `XIAOMI_WEATHER` in `gen-face.py` sends packed text, read by the expressions under "Xiaomi Weather reading". On a watch without Xiaomi Weather, either drop `temp` from `READING_SETS`, or give it that watch's weather source as an ordinary `package/service` reading. Set what each reading opens to an app on the watch, then edit `READING_SETS`: one app-sourced reading a line at most, and every line within 21 characters at its widest values.
 4. **Display.** The layout is for a 466 x 466 round display (`SIZE` in `gen-face.py`). Another size needs the positions reworked and a mockup first.
 5. Run `python3 tools/gen-face-icons.py` if glyphs changed, then `python3 tools/gen-face.py` and `python3 tools/gen-design-board.py`.
 6. Change `applicationId` and `namespace` in `face/build.gradle.kts` if the owner will publish their own build.
@@ -43,4 +43,5 @@ Never edit these by hand; they are generated: `face/src/main/res/raw/watchface.x
 - The watch's editor closes after about ten seconds without input, and reopens on the page it was left on.
 - A `ListConfiguration` nested inside another list's options leaves a stale layout when the outer value changes. Draw each list once and move parts with a `Transform` or a `Condition` on `[CONFIGURATION.id] == "value"` instead.
 - A slot's bounding box must cover everything it draws, including the always-on copy, which sits lower and to the right.
+- Where tap areas overlap, the one later in the file wins, and a `Launch` area beats a slot beneath it. A slot placed inside a list option took taps but drew nothing; keep slots at the top level and switch what they draw with a list inside them.
 - Never enter the watch's PIN or pattern, and do not handle the release key's password. The owner signs release builds with their own `keystore.properties`.

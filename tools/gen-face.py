@@ -194,7 +194,7 @@ SPACE = [run("subtle", "%s", '" "')]
 TWO_ROWS = " || ".join(f'[CONFIGURATION.readings] == "{key}"' for key, (_, rows) in READING_SETS.items() if len(rows) == 2) or "0 == 1"
 for _key, (_name, _rows) in READING_SETS.items():
     assert 1 <= len(_rows) <= 2 and all(1 <= len(row) <= 2 for row in _rows), _key
-    assert sum(any(READINGS[k][1] == SLOT for k in row) for row in _rows) <= 1, _key
+    assert all(sum(not READINGS[k][1].startswith("[") for k in row) <= 1 for row in _rows), _key
 
 
 def shifted(content, expression, dy=LINE, w=SIZE, h=SIZE):
@@ -213,10 +213,10 @@ def readings_row(keys, slot_value=None, absent=()):
     The readings in `absent` are written as null."""
     runs = []
     for key in keys:
-        word, source, _, _ = READINGS[key]
+        word, source = READINGS[key][:2]
         if runs:
             runs += SPACE
-        if source == SLOT:
+        if not source.startswith("["):
             runs += call(word, *(slot_value or NULL))
         elif key in absent:
             runs += call(word, *NULL)
@@ -274,31 +274,14 @@ def slot_size(w, h):
     return w + AMBIENT_SHIFT[0], h + AMBIENT_SHIFT[1]
 
 
-def readings(source):
-    """Lines 3 and 4. The chosen set decides what is on them.
-
-    Built-in readings are plain text. A line with the temperature is drawn again inside the weather
-    slot, over the null version underneath, so the readings after it follow its width. The slot starts
-    at the date line, so tapping the date opens the weather app."""
-    y, w = ROWS["date"], SIZE - X - 48
-    sw, sh = slot_size(w, LINE * 3)
-    plain = inside = ""
-    for key, (_, rows) in READING_SETS.items():
-        under = over = ""
-        for r, keys in enumerate(rows):
-            under += readings_line(X, ROWS["status"] + LINE * r, w, keys)
-            if any(READINGS[k][1] == SLOT for k in keys):
-                at = LINE * (1 + r)
-                valid = readings_line(0, at, w, keys, ("number", "%s%s", SIGN, digits()))
-                over = cover(at, w, LINE) + condition(VALID, valid, readings_line(0, at, w, keys))
-        plain += f'<ListOption id="{key}">\n{under}</ListOption>\n'
-        inside += f'<ListOption id="{key}">\n{over}</ListOption>\n'
-    return f"""<ListConfiguration id="readings">
-{plain}</ListConfiguration>
-<ComplicationSlot slotId="0" displayName="slot_weather" x="{X}" y="{y}" width="{sw}" height="{sh}"
+def data_slot(slot_id, name, provider, y, h, inside):
+    """A wired-in data source. It draws only what the chosen readings set asks of it."""
+    w = SIZE - X - 48
+    sw, sh = slot_size(w, h)
+    return f"""<ComplicationSlot slotId="{slot_id}" displayName="{name}" x="{X}" y="{y}" width="{sw}" height="{sh}"
     supportedTypes="SHORT_TEXT EMPTY" isCustomizable="FALSE">
     <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"
-        primaryProvider="{source}" primaryProviderType="SHORT_TEXT" />
+        primaryProvider="{provider}" primaryProviderType="SHORT_TEXT" />
     <BoundingBox x="0" y="0" width="{sw}" height="{sh}" />
     <Complication type="SHORT_TEXT">
         <Group name="reading" x="0" y="0" width="{sw}" height="{sh}">
@@ -308,6 +291,65 @@ def readings(source):
     </Complication>
 </ComplicationSlot>
 """
+
+
+# Text from an app's source is shown as received when it is short enough to be a number.
+PLAIN_OK = f"textLength({T}) > 0 && textLength({T}) <= 6"
+
+
+def readings(source):
+    """Lines 3 and 4. The chosen set decides what is on them.
+
+    Built-in readings are plain text. A line with a reading from an app is drawn again inside that
+    app's slot, over the null version underneath, so the readings after it follow its width.
+    The weather slot starts at the date line, so tapping the date opens the weather app."""
+    w = SIZE - X - 48
+    plain = ""
+    for key, (_, rows) in READING_SETS.items():
+        under = "".join(readings_line(X, ROWS["status"] + LINE * r, w, keys) for r, keys in enumerate(rows))
+        plain += f'<ListOption id="{key}">\n{under}</ListOption>\n'
+    out = f'<ListConfiguration id="readings">\n{plain}</ListConfiguration>\n'
+
+    wired = [key for key, reading in READINGS.items() if not reading[1].startswith("[")
+             and any(key in row for _, rows in READING_SETS.values() for row in rows)]
+    # The weather slot comes last, so it is the one on top where slots overlap: a line with
+    # nothing of its own to open, such as the battery alone, then opens the weather.
+    ids = {key: slot_id for slot_id, key in zip([0] + list(range(2, 9)), sorted(wired, key=lambda k: READINGS[k][1] != SLOT))}
+    for key in sorted(wired, key=lambda k: READINGS[k][1] == SLOT):
+        slot_id, weather = ids[key], READINGS[key][1] == SLOT
+        used = [r for _, rows in READING_SETS.values() for r, row in enumerate(rows) if key in row]
+        # The weather slot also holds the date line. Any other slot holds just the lines it is used on.
+        first = -1 if weather else min(used)
+        value, valid = (("number", "%s%s", SIGN, digits()), VALID) if weather else (("number", "%s", T), PLAIN_OK)
+        inside = ""
+        for set_key, (_, rows) in READING_SETS.items():
+            over = ""
+            for r, keys in enumerate(rows):
+                if key in keys:
+                    at = LINE * (r - first)
+                    over = cover(at, w, LINE) + condition(valid, readings_line(0, at, w, keys, value), readings_line(0, at, w, keys))
+            inside += f'<ListOption id="{set_key}">\n{over}</ListOption>\n'
+        out += data_slot(slot_id, "slot_weather" if weather else f"slot_{key}", source if weather else READINGS[key][1],
+                         ROWS["status"] + LINE * first, LINE * (max(used) - first + 1), inside)
+    return out
+
+
+def taps():
+    """What a tap on a readings line opens: the app of the first reading on it that has one.
+
+    These sit above every slot, so the line decides and not whichever slot reaches over it.
+    A line with nothing to open is left to the weather slot beneath."""
+    options = ""
+    for key, (_, rows) in READING_SETS.items():
+        areas = ""
+        for r, keys in enumerate(rows):
+            target = next((READINGS[k][4] for k in keys if READINGS[k][4]), None)
+            if target:
+                areas += (f'<PartDraw x="{X}" y="{ROWS["status"] + LINE * r}" width="{WIDTH}" height="{LINE}">'
+                          f'<Launch target="{target}" />'
+                          f'<Rectangle x="0" y="0" width="{WIDTH}" height="{LINE}"><Fill color="#00000000" /></Rectangle></PartDraw>\n')
+        options += f'<ListOption id="{key}">\n{areas}</ListOption>\n'
+    return f'<ListConfiguration id="readings">\n{options}</ListConfiguration>\n'
 
 
 def event_lines(name, when, ambient, most=3):
@@ -460,9 +502,10 @@ def render(palette, palette_sha, default_flavor, source=XIAOMI_WEATHER, default_
 {rect(0, 0, SIZE, SIZE, color('ground'))}{rect(0, 58, SIZE, 78, color('line'))}<!-- Line numbers. -->
 {boolean("lineNumbers", numbers + last)}<!-- Line 1: the time, and the seed as its cursor. -->
 {clock(True)}{clock(False)}{cursor()}<!-- Line 2: the date. -->
-{date}<!-- The next event, under the readings. -->
-{event_slot()}<!-- Lines 3 and 4: the readings. -->
-{readings(source)}<!-- Shortcuts. -->
+{date}<!-- Lines 3 and 4: the readings. -->
+{readings(source)}<!-- The next event, under the readings. It comes after them so that a tap on it opens the calendar. -->
+{event_slot()}<!-- What a tap on a readings line opens. -->
+{taps()}<!-- Shortcuts. -->
 {shortcuts()}    </Scene>
 </WatchFace>
 """
@@ -471,7 +514,7 @@ def render(palette, palette_sha, default_flavor, source=XIAOMI_WEATHER, default_
 def strings():
     rows = [("app_name", "Udewa"), ("flavor_label", "Flavor"),
             ("flavor_kuromurasaki", "Kuromurasaki"), ("flavor_byakuroku", "Byakuroku"),
-            ("slot_weather", "Weather"), ("slot_event", "Event"),
+            ("slot_weather", "Weather"), ("slot_event", "Event"), ("slot_kcal", "Calories"), ("slot_stand", "Standing"),
             ("shortcuts_label", "Shortcuts"), ("readings_label", "Readings")]
     rows += [(f"set_{key}", name) for key, (name, _) in SETS.items()]
     rows += [(f"readings_{key}", name) for key, (name, _) in READING_SETS.items()]

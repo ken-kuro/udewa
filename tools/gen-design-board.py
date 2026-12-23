@@ -27,7 +27,8 @@ NULL = '<span class="kw">null</span>'
 DATE = call('date', '"Thu 26 Dec"')
 
 
-READINGS_HTML = {key: call(word, sample, 'num') for key, (word, _, sample, _) in READINGS.items()}
+READINGS_HTML = {key: call(reading[0], reading[2], 'num') for key, reading in READINGS.items()}
+
 
 
 def event(title='Design review', at='18:30–19:30'):
@@ -106,13 +107,17 @@ SECTIONS = [
      'Always-on has no shortcuts, so the buffer moves down to the middle of the screen.',
      [('kuro byaku aod', '', face())]),
     ('The readings',
-     'Each reading has its own word. A readings set fills one line or two, with up to two readings on a line. '
-     'With two lines the event starts one line lower, and its title has two lines instead of three. '
-     'Temperature comes from Xiaomi Weather; steps, heart rate and battery are built into the watch. '
-     'A reading with no value, such as heart rate off the wrist, reads <code>null</code>.',
+     'Each set answers one question. <b>Essentials:</b> what is it like outside, and will the watch last. '
+     '<b>Day:</b> the same, plus how the body is doing. <b>Workout:</b> how hard am I going; heart rate leads and the weather is gone. '
+     '<b>Desk:</b> have I been sitting too long. <b>Battery:</b> as little as possible. '
+     'A line with <code>temp</code> opens the weather when tapped, a line with steps, heart rate, calories or standing opens Mi Fitness, '
+     'and the date always opens the weather. A line with only the battery opens the weather too. '
+     'Temperature comes from Xiaomi Weather, calories and standing hours from Mi Fitness; the rest are built into the watch. '
+     'A reading with no value reads <code>null</code>.',
      [('kuro', 'Essentials (default)', face(readings='essentials')),
       ('kuro byaku aod', 'Day', face(readings='day')),
-      ('kuro', 'Activity', face(readings='activity')),
+      ('kuro', 'Workout', face(readings='workout')),
+      ('kuro', 'Desk', face(readings='desk')),
       ('kuro', 'Battery', face(readings='battery')),
       ('kuro', 'Day, long event', face(readings='day', ev=event('Quarterly planning with the platform team', '09:00–10:30')))]),
     ('The event',

@@ -124,7 +124,7 @@ figcaption { text-align: center; margin-top: 6px; font-size: 14px; color: #8a8a8
 </section>
 <section>
 <h2>The readings</h2>
-<div class="text">Each reading has its own word. A readings set fills one line or two, with up to two readings on a line. With two lines the event starts one line lower, and its title has two lines instead of three. Temperature comes from Xiaomi Weather; steps, heart rate and battery are built into the watch. A reading with no value, such as heart rate off the wrist, reads <code>null</code>.</div>
+<div class="text">Each set answers one question. <b>Essentials:</b> what is it like outside, and will the watch last. <b>Day:</b> the same, plus how the body is doing. <b>Workout:</b> how hard am I going; heart rate leads and the weather is gone. <b>Desk:</b> have I been sitting too long. <b>Battery:</b> as little as possible. A line with <code>temp</code> opens the weather when tapped, a line with steps, heart rate, calories or standing opens Mi Fitness, and the date always opens the weather. A line with only the battery opens the weather too. Temperature comes from Xiaomi Weather, calories and standing hours from Mi Fitness; the rest are built into the watch. A reading with no value reads <code>null</code>.</div>
 <div class="row"></div>
 <template data-modes="kuro" data-caption="Essentials (default)">
 <div class="active" style="top: 58px; width: 466px; height: 78px; background: var(--hl)"></div><svg class="active" width="466" height="466"><path d="M59.0 251.3A175 175 0 0 0 407.0 251.3" fill="none" stroke="var(--overlay)" stroke-width="2"/></svg>
@@ -146,12 +146,22 @@ figcaption { text-align: center; margin-top: 6px; font-size: 14px; color: #8a8a8
 </div>
 <div class="bubble active" style="left: 32px; top: 252px"><svg width="32" height="32"><use href="#g-store"/></svg></div><div class="bubble active" style="left: 95px; top: 340px"><svg width="32" height="32"><use href="#g-listen"/></svg></div><div class="bubble active" style="left: 198px; top: 373px"><svg width="32" height="32"><use href="#g-music"/></svg></div><div class="bubble active" style="left: 301px; top: 340px"><svg width="32" height="32"><use href="#g-map"/></svg></div><div class="bubble active" style="left: 364px; top: 252px"><svg width="32" height="32"><use href="#g-wallet"/></svg></div>
 </template>
-<template data-modes="kuro" data-caption="Activity">
+<template data-modes="kuro" data-caption="Workout">
 <div class="active" style="top: 58px; width: 466px; height: 78px; background: var(--hl)"></div><svg class="active" width="466" height="466"><path d="M59.0 251.3A175 175 0 0 0 407.0 251.3" fill="none" stroke="var(--overlay)" stroke-width="2"/></svg>
 <div class="buffer"><div class="ln" style="top: 82px">1</div><div class="ln" style="top: 142px">2</div><div class="ln" style="top: 170px">3</div><div class="ln" style="top: 198px">4</div><div class="ln" style="top: 230px">5</div>
 <div class="time">10:08</div>
 <div class="cursor active"></div>
-<div class="code" style="top: 142px"><span class="fn">date</span>(<span class="string">"Thu 26 Dec"</span>)<br><span class="fn">steps</span>(<span class="num">6204</span>) <span class="fn">bpm</span>(<span class="num">72</span>)<br><span class="fn">batt</span>(<span class="num">86</span>)</div>
+<div class="code" style="top: 142px"><span class="fn">date</span>(<span class="string">"Thu 26 Dec"</span>)<br><span class="fn">bpm</span>(<span class="num">72</span>) <span class="fn">kcal</span>(<span class="num">412</span>)<br><span class="fn">steps</span>(<span class="num">6204</span>) <span class="fn">batt</span>(<span class="num">86</span>)</div>
+<div class="code event rows2" style="top: 230px"><div class="title"><span class="fn">next</span>(<span class="string">&quot;Design review&quot;</span>)</div><div><span class="fn">at</span>(<span class="string">&quot;18:30–19:30&quot;</span>)</div></div>
+</div>
+<div class="bubble active" style="left: 32px; top: 252px"><svg width="32" height="32"><use href="#g-store"/></svg></div><div class="bubble active" style="left: 95px; top: 340px"><svg width="32" height="32"><use href="#g-listen"/></svg></div><div class="bubble active" style="left: 198px; top: 373px"><svg width="32" height="32"><use href="#g-music"/></svg></div><div class="bubble active" style="left: 301px; top: 340px"><svg width="32" height="32"><use href="#g-map"/></svg></div><div class="bubble active" style="left: 364px; top: 252px"><svg width="32" height="32"><use href="#g-wallet"/></svg></div>
+</template>
+<template data-modes="kuro" data-caption="Desk">
+<div class="active" style="top: 58px; width: 466px; height: 78px; background: var(--hl)"></div><svg class="active" width="466" height="466"><path d="M59.0 251.3A175 175 0 0 0 407.0 251.3" fill="none" stroke="var(--overlay)" stroke-width="2"/></svg>
+<div class="buffer"><div class="ln" style="top: 82px">1</div><div class="ln" style="top: 142px">2</div><div class="ln" style="top: 170px">3</div><div class="ln" style="top: 198px">4</div><div class="ln" style="top: 230px">5</div>
+<div class="time">10:08</div>
+<div class="cursor active"></div>
+<div class="code" style="top: 142px"><span class="fn">date</span>(<span class="string">"Thu 26 Dec"</span>)<br><span class="fn">stand</span>(<span class="num">6</span>) <span class="fn">batt</span>(<span class="num">86</span>)<br><span class="fn">steps</span>(<span class="num">6204</span>)</div>
 <div class="code event rows2" style="top: 230px"><div class="title"><span class="fn">next</span>(<span class="string">&quot;Design review&quot;</span>)</div><div><span class="fn">at</span>(<span class="string">&quot;18:30–19:30&quot;</span>)</div></div>
 </div>
 <div class="bubble active" style="left: 32px; top: 252px"><svg width="32" height="32"><use href="#g-store"/></svg></div><div class="bubble active" style="left: 95px; top: 340px"><svg width="32" height="32"><use href="#g-listen"/></svg></div><div class="bubble active" style="left: 198px; top: 373px"><svg width="32" height="32"><use href="#g-music"/></svg></div><div class="bubble active" style="left: 301px; top: 340px"><svg width="32" height="32"><use href="#g-map"/></svg></div><div class="bubble active" style="left: 364px; top: 252px"><svg width="32" height="32"><use href="#g-wallet"/></svg></div>
@@ -315,7 +325,7 @@ figcaption { text-align: center; margin-top: 6px; font-size: 14px; color: #8a8a8
 <div class="bubble active" style="left: 32px; top: 252px"><svg width="32" height="32"><use href="#g-store"/></svg></div><div class="bubble active" style="left: 95px; top: 340px"><svg width="32" height="32"><use href="#g-listen"/></svg></div><div class="bubble active" style="left: 198px; top: 373px"><svg width="32" height="32"><use href="#g-music"/></svg></div><div class="bubble active" style="left: 301px; top: 340px"><svg width="32" height="32"><use href="#g-map"/></svg></div><div class="bubble active" style="left: 364px; top: 252px"><svg width="32" height="32"><use href="#g-wallet"/></svg></div></div><div class="ui value">Readings<b>Day</b></div><div class="ui dots"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></div>
 </template>
 <template data-modes="kuro" data-caption="Its list">
-<div class="ui heading">Readings</div><div class="ui list"><div class="item"><span>Essentials</span></div><div class="item chosen"><span>Day</span></div><div class="item"><span>Activity</span></div><div class="item"><span>Battery</span></div></div>
+<div class="ui heading">Readings</div><div class="ui list"><div class="item"><span>Essentials</span></div><div class="item chosen"><span>Day</span></div><div class="item"><span>Workout</span></div><div class="item"><span>Desk</span></div><div class="item"><span>Battery</span></div></div>
 </template>
 <template data-modes="kuro" data-caption="Page 4">
 <div class="ui heading">Options</div><div class="ui list"><div class="item"><span>Blinking cursor</span><i class="toggle on"></i></div><div class="item"><span>Line numbers</span><i class="toggle on"></i></div><div class="item"><span>Event in always-on</span><i class="toggle on"></i></div></div>
