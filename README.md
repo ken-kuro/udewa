@@ -48,7 +48,7 @@ This builds the face, installs it and makes it the active face. See the [face no
 
 ## Limits
 
-- The temperature comes from Xiaomi Weather only, and the shortcut targets include Xiaomi’s own apps. On another watch the temperature reads `null` and some shortcuts will not open.
+- The temperature comes from Xiaomi Weather by default, and the shortcut targets include Xiaomi’s own apps. On another watch, choose another source for the temperature line in the face’s settings; some shortcuts will not open.
 - The layout is made for a 466 × 466 round display.
 - The face is not in the Play Store. You build and install it yourself.
 

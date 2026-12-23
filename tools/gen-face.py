@@ -103,6 +103,10 @@ NEGATIVE_ZERO = f'(subText({T}, 0, 5) == "-0.0/")'
 SIGN = f'({NEGATIVE} && !{NEGATIVE_ZERO}) ? "−" : ""'
 
 
+# The longest text from another source that still fits beside the battery.
+OTHER_MAX = 5
+
+
 def digits():
     """The reading as received, with its decimal. A reading ending in .0 is shown whole.
     The Watch Face Format cannot round, so the decimal is kept instead of cut."""
@@ -227,19 +231,24 @@ def slot_size(w, h):
 
 def weather_slot(source):
     """temp(n) batt(n). The battery is drawn inside the slot so it follows the reading's width.
+    Xiaomi Weather is the default source and its packed text is parsed. The source can be changed
+    in the editor; any other short text is shown as received.
     The slot starts at the date line, so tapping either line opens the weather app."""
     y, w = ROWS["date"], SIZE - X - 48
     sw, sh = slot_size(w, LINE * 2)
     reading = line(0, LINE, w, call("temp", "number", "%s%s", SIGN, digits()) + BATTERY)
     missing = line(0, LINE, w, call("temp", *NULL) + BATTERY)
+    # Another source: its short text as received, when it is short enough for the line.
+    other = line(0, LINE, w, call("temp", "number", "%s", T) + BATTERY)
+    received = condition(f"textLength({T}) > 0 && textLength({T}) <= {OTHER_MAX}", other, missing)
     return f"""{line(X, ROWS['status'], w, call("temp", *NULL) + BATTERY)}<ComplicationSlot slotId="0" displayName="slot_weather" x="{X}" y="{y}" width="{sw}" height="{sh}"
-    supportedTypes="SHORT_TEXT EMPTY" isCustomizable="FALSE">
+    supportedTypes="SHORT_TEXT EMPTY" isCustomizable="TRUE">
     <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"
         primaryProvider="{source}" primaryProviderType="SHORT_TEXT" />
     <BoundingBox x="0" y="0" width="{sw}" height="{sh}" />
     <Complication type="SHORT_TEXT">
         <Group name="reading" x="0" y="0" width="{sw}" height="{sh}">
-{cover(LINE, w, LINE)}{condition(VALID, reading, missing)}        </Group>
+{cover(LINE, w, LINE)}{condition(VALID, reading, received)}        </Group>
     </Complication>
 </ComplicationSlot>
 """

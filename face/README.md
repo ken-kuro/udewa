@@ -43,11 +43,12 @@ Long-press the face and open its settings.
 - **Flavor.** Kuromurasaki (default) or Byakuroku. The label has no room for the full names.
 - **Shortcuts.** How many discs to show: 5 (default), 4, 3 or 2.
 - **Shortcut 1 to 5.** The app each disc opens, left to right. The defaults are Play Store, Shazam, YouTube Music, Maps and Wallet. The others are App launcher, Recorder, Compass, SoundCloud, Gmail, Keep, Messages and Camera.
+- **Weather.** On the Complications page, tap the outlined lines to choose where line 3 gets its text. Xiaomi Weather is the default.
 - **Blinking cursor.** Off leaves the cursor lit.
 - **Line numbers.** Off removes the gutter.
 - **Event in always-on.** Off hides the event when the screen dims.
 
-The weather and event lines are fixed to Xiaomi Weather and the next calendar event, because the face cannot tell which source a line has and so cannot rename `temp` or `next` to match. Line 3 shows `temp(null)` when Xiaomi Weather’s text is not in the form the face expects.
+Line 3 reads Xiaomi Weather’s packed text and shows its temperature. From any other source it shows the text as received when it is five characters or fewer, such as `28°`, and `temp(null)` otherwise. The face cannot tell which source the line has, so the word `temp` stays whatever is chosen. The event line is fixed to the next calendar event.
 
 To add an app, add it to `tools/udewa_apps.py` with its package and a line glyph, then run `tools/gen-face-icons.py` and `tools/gen-face.py`.
 
@@ -99,7 +100,7 @@ Two points depart from Ma no Iro as written.
 - Each of the thirteen apps opens from a disc, including the app launcher.
 - Layouts with five, three and two shortcuts.
 - Tapping the date opens Xiaomi Weather, and tapping the event opens the calendar.
-- The watch’s editor: all eight pages open with the right defaults. Turning the crown changes the count through 5, 4, 3 and 2 and each shortcut’s app, and the face follows. The three toggles work.
+- The watch’s editor: all nine pages open with the right defaults. Turning the crown changes the count through 5, 4, 3 and 2 and each shortcut’s app, and the face follows. The three toggles work. On the Complications page, another source can be chosen for line 3 and Xiaomi Weather chosen back.
 
 The editor is the watch’s own, so some of it cannot be changed from here:
 
@@ -109,6 +110,8 @@ The editor is the watch’s own, so some of it cannot be changed from here:
 
 Not yet checked on this layout:
 
-- An event title long enough to wrap, and a day with no event.
+- A day with no event.
+
+An event title long enough to wrap was checked: it runs over three lines and is cut with `...`, losing its closing `")`.
 
 Temperature readings were checked on the watch: decimals, whole numbers, negatives, zero, three digits and a missing reading.
