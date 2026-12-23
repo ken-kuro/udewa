@@ -13,86 +13,18 @@
             <ColorOption id="ma-no-iro-kuromurasaki" displayName="flavor_kuromurasaki" colors="#ff141414 #ffe4e4e4 #ffb1b1b1 #ff898989 #ffcc79d9 #ffe8c2f0 #ff9cdc88 #ffa3b8f8 #ff98fc70 #ff232323 #ff262626 #ffe4e4e4 #ff898989" />
             <ColorOption id="ma-no-iro-byakuroku" displayName="flavor_byakuroku" colors="#fff7f7f7 #ff222222 #ff424242 #ff676767 #ff761d81 #ff895a91 #ff27540f #ff305daf #ff90039f #ffe8e8e8 #ffdfdfdf #fff7f7f7 #ffa4a4a4" />
         </ColorConfiguration>
-        <ListConfiguration id="count" displayName="count_label" defaultValue="5">
-            <ListOption id="5" displayName="count_5" />
-            <ListOption id="4" displayName="count_4" />
-            <ListOption id="3" displayName="count_3" />
-            <ListOption id="2" displayName="count_2" />
+        <ListConfiguration id="shortcuts" displayName="shortcuts_label" defaultValue="daily">
+            <ListOption id="daily" displayName="set_daily" icon="ic_store" />
+            <ListOption id="music" displayName="set_music" icon="ic_listen" />
+            <ListOption id="out" displayName="set_out" icon="ic_map" />
+            <ListOption id="notes" displayName="set_notes" icon="ic_gmail" />
+            <ListOption id="minimal" displayName="set_minimal" icon="ic_launcher" />
         </ListConfiguration>
-        <ListConfiguration id="shortcut1" displayName="shortcut_1" defaultValue="store">
-            <ListOption id="store" displayName="app_store" icon="ic_store" />
-            <ListOption id="listen" displayName="app_listen" icon="ic_listen" />
-            <ListOption id="music" displayName="app_music" icon="ic_music" />
-            <ListOption id="map" displayName="app_map" icon="ic_map" />
-            <ListOption id="wallet" displayName="app_wallet" icon="ic_wallet" />
-            <ListOption id="launcher" displayName="app_launcher" icon="ic_launcher" />
-            <ListOption id="recorder" displayName="app_recorder" icon="ic_recorder" />
-            <ListOption id="compass" displayName="app_compass" icon="ic_compass" />
-            <ListOption id="soundcloud" displayName="app_soundcloud" icon="ic_soundcloud" />
-            <ListOption id="gmail" displayName="app_gmail" icon="ic_gmail" />
-            <ListOption id="keep" displayName="app_keep" icon="ic_keep" />
-            <ListOption id="messages" displayName="app_messages" icon="ic_messages" />
-            <ListOption id="camera" displayName="app_camera" icon="ic_camera" />
-        </ListConfiguration>
-        <ListConfiguration id="shortcut2" displayName="shortcut_2" defaultValue="listen">
-            <ListOption id="store" displayName="app_store" icon="ic_store" />
-            <ListOption id="listen" displayName="app_listen" icon="ic_listen" />
-            <ListOption id="music" displayName="app_music" icon="ic_music" />
-            <ListOption id="map" displayName="app_map" icon="ic_map" />
-            <ListOption id="wallet" displayName="app_wallet" icon="ic_wallet" />
-            <ListOption id="launcher" displayName="app_launcher" icon="ic_launcher" />
-            <ListOption id="recorder" displayName="app_recorder" icon="ic_recorder" />
-            <ListOption id="compass" displayName="app_compass" icon="ic_compass" />
-            <ListOption id="soundcloud" displayName="app_soundcloud" icon="ic_soundcloud" />
-            <ListOption id="gmail" displayName="app_gmail" icon="ic_gmail" />
-            <ListOption id="keep" displayName="app_keep" icon="ic_keep" />
-            <ListOption id="messages" displayName="app_messages" icon="ic_messages" />
-            <ListOption id="camera" displayName="app_camera" icon="ic_camera" />
-        </ListConfiguration>
-        <ListConfiguration id="shortcut3" displayName="shortcut_3" defaultValue="music">
-            <ListOption id="store" displayName="app_store" icon="ic_store" />
-            <ListOption id="listen" displayName="app_listen" icon="ic_listen" />
-            <ListOption id="music" displayName="app_music" icon="ic_music" />
-            <ListOption id="map" displayName="app_map" icon="ic_map" />
-            <ListOption id="wallet" displayName="app_wallet" icon="ic_wallet" />
-            <ListOption id="launcher" displayName="app_launcher" icon="ic_launcher" />
-            <ListOption id="recorder" displayName="app_recorder" icon="ic_recorder" />
-            <ListOption id="compass" displayName="app_compass" icon="ic_compass" />
-            <ListOption id="soundcloud" displayName="app_soundcloud" icon="ic_soundcloud" />
-            <ListOption id="gmail" displayName="app_gmail" icon="ic_gmail" />
-            <ListOption id="keep" displayName="app_keep" icon="ic_keep" />
-            <ListOption id="messages" displayName="app_messages" icon="ic_messages" />
-            <ListOption id="camera" displayName="app_camera" icon="ic_camera" />
-        </ListConfiguration>
-        <ListConfiguration id="shortcut4" displayName="shortcut_4" defaultValue="map">
-            <ListOption id="store" displayName="app_store" icon="ic_store" />
-            <ListOption id="listen" displayName="app_listen" icon="ic_listen" />
-            <ListOption id="music" displayName="app_music" icon="ic_music" />
-            <ListOption id="map" displayName="app_map" icon="ic_map" />
-            <ListOption id="wallet" displayName="app_wallet" icon="ic_wallet" />
-            <ListOption id="launcher" displayName="app_launcher" icon="ic_launcher" />
-            <ListOption id="recorder" displayName="app_recorder" icon="ic_recorder" />
-            <ListOption id="compass" displayName="app_compass" icon="ic_compass" />
-            <ListOption id="soundcloud" displayName="app_soundcloud" icon="ic_soundcloud" />
-            <ListOption id="gmail" displayName="app_gmail" icon="ic_gmail" />
-            <ListOption id="keep" displayName="app_keep" icon="ic_keep" />
-            <ListOption id="messages" displayName="app_messages" icon="ic_messages" />
-            <ListOption id="camera" displayName="app_camera" icon="ic_camera" />
-        </ListConfiguration>
-        <ListConfiguration id="shortcut5" displayName="shortcut_5" defaultValue="wallet">
-            <ListOption id="store" displayName="app_store" icon="ic_store" />
-            <ListOption id="listen" displayName="app_listen" icon="ic_listen" />
-            <ListOption id="music" displayName="app_music" icon="ic_music" />
-            <ListOption id="map" displayName="app_map" icon="ic_map" />
-            <ListOption id="wallet" displayName="app_wallet" icon="ic_wallet" />
-            <ListOption id="launcher" displayName="app_launcher" icon="ic_launcher" />
-            <ListOption id="recorder" displayName="app_recorder" icon="ic_recorder" />
-            <ListOption id="compass" displayName="app_compass" icon="ic_compass" />
-            <ListOption id="soundcloud" displayName="app_soundcloud" icon="ic_soundcloud" />
-            <ListOption id="gmail" displayName="app_gmail" icon="ic_gmail" />
-            <ListOption id="keep" displayName="app_keep" icon="ic_keep" />
-            <ListOption id="messages" displayName="app_messages" icon="ic_messages" />
-            <ListOption id="camera" displayName="app_camera" icon="ic_camera" />
+        <ListConfiguration id="readings" displayName="readings_label" defaultValue="essentials">
+            <ListOption id="essentials" displayName="readings_essentials" />
+            <ListOption id="day" displayName="readings_day" />
+            <ListOption id="activity" displayName="readings_activity" />
+            <ListOption id="battery" displayName="readings_battery" />
         </ListConfiguration>
         <BooleanConfiguration id="blink" displayName="option_blink" defaultValue="TRUE" />
         <BooleanConfiguration id="lineNumbers" displayName="option_lineNumbers" defaultValue="TRUE" />
@@ -111,6 +43,11 @@
 <PartText x="79" y="188" width="26" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="END" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="15" color="[CONFIGURATION.flavor.12]">2</Font></Text></PartText>
 <PartText x="66" y="170" width="26" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="END" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="15" color="[CONFIGURATION.flavor.3]">3</Font></Text></PartText>
 <PartText x="79" y="216" width="26" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="END" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="15" color="[CONFIGURATION.flavor.12]">3</Font></Text></PartText>
+<Group name="shown" x="0" y="0" width="466" height="466"><Transform target="alpha" value="([CONFIGURATION.readings] == &quot;day&quot; || [CONFIGURATION.readings] == &quot;activity&quot;) ? 255 : 0" />
+<PartText x="66" y="198" width="26" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="END" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="15" color="[CONFIGURATION.flavor.3]">4</Font></Text></PartText>
+<PartText x="79" y="244" width="26" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="END" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="15" color="[CONFIGURATION.flavor.12]">4</Font></Text></PartText>
+</Group>
+<Group name="shown" x="0" y="0" width="466" height="466"><Transform target="alpha" value="(!([CONFIGURATION.readings] == &quot;day&quot; || [CONFIGURATION.readings] == &quot;activity&quot;)) ? 255 : 0" />
 <BooleanConfiguration id="ambientEvent">
 <BooleanOption id="TRUE">
 <PartText x="66" y="202" width="26" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="END" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="15" color="[CONFIGURATION.flavor.3]">4</Font></Text></PartText>
@@ -120,6 +57,18 @@
 <PartText x="66" y="202" width="26" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="END" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="15" color="[CONFIGURATION.flavor.3]">4</Font></Text></PartText>
 </BooleanOption>
 </BooleanConfiguration>
+</Group>
+<Group name="shown" x="0" y="0" width="466" height="466"><Transform target="alpha" value="([CONFIGURATION.readings] == &quot;day&quot; || [CONFIGURATION.readings] == &quot;activity&quot;) ? 255 : 0" />
+<BooleanConfiguration id="ambientEvent">
+<BooleanOption id="TRUE">
+<PartText x="66" y="230" width="26" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="END" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="15" color="[CONFIGURATION.flavor.3]">5</Font></Text></PartText>
+<PartText x="79" y="276" width="26" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="END" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="15" color="[CONFIGURATION.flavor.12]">5</Font></Text></PartText>
+</BooleanOption>
+<BooleanOption id="FALSE">
+<PartText x="66" y="230" width="26" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="END" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="15" color="[CONFIGURATION.flavor.3]">5</Font></Text></PartText>
+</BooleanOption>
+</BooleanConfiguration>
+</Group>
 </BooleanOption>
 <BooleanOption id="FALSE">
 </BooleanOption>
@@ -148,38 +97,8 @@
 <!-- Line 2: the date. -->
 <PartText x="110" y="142" width="250" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">date</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.7]"><Template>"%s %s %s"<Parameter expression='[DAY_OF_WEEK_S]' /><Parameter expression='[DAY]' /><Parameter expression='[MONTH_S]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font></Text></PartText>
 <PartText x="123" y="188" width="250" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">date</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>"%s %s %s"<Parameter expression='[DAY_OF_WEEK_S]' /><Parameter expression='[DAY]' /><Parameter expression='[MONTH_S]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font></Text></PartText>
-<!-- Line 3: temperature and battery. -->
-<PartText x="110" y="170" width="308" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">temp</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.4]">null</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]"><Template>%s<Parameter expression='" "' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">batt</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.5]"><Template>%s<Parameter expression='[BATTERY_PERCENT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font></Text></PartText>
-<PartText x="123" y="216" width="308" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">temp</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">null</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]"><Template>%s<Parameter expression='" "' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">batt</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[BATTERY_PERCENT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font></Text></PartText>
-<ComplicationSlot slotId="0" displayName="slot_weather" x="110" y="142" width="321" height="102"
-    supportedTypes="SHORT_TEXT EMPTY" isCustomizable="TRUE">
-    <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"
-        primaryProvider="com.xiaomi.wearweather/com.xiaomi.wearweather.view.WeatherComplicationService" primaryProviderType="SHORT_TEXT" />
-    <BoundingBox x="0" y="0" width="321" height="102" />
-    <Complication type="SHORT_TEXT">
-        <Group name="reading" x="0" y="0" width="321" height="102">
-<PartDraw x="0" y="28" width="308" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Rectangle x="0" y="0" width="308" height="28"><Fill color="[CONFIGURATION.flavor.0]" /></Rectangle></PartDraw>
-<PartDraw x="13" y="74" width="308" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Rectangle x="0" y="0" width="308" height="28"><Fill color="#ff000000" /></Rectangle></PartDraw>
-<Condition><Expressions><Expression name="test">(textLength([COMPLICATION.TEXT]) &gt; 60) &amp;&amp; ((subText([COMPLICATION.TEXT], 3, 4) == "/" &amp;&amp; subText([COMPLICATION.TEXT], 1, 2) == ".") || (subText([COMPLICATION.TEXT], 4, 5) == "/" &amp;&amp; subText([COMPLICATION.TEXT], 2, 3) == ".") || (subText([COMPLICATION.TEXT], 5, 6) == "/" &amp;&amp; subText([COMPLICATION.TEXT], 3, 4) == ".") || (subText([COMPLICATION.TEXT], 6, 7) == "/" &amp;&amp; subText([COMPLICATION.TEXT], 4, 5) == "."))</Expression></Expressions>
-<Compare expression="test">
-<PartText x="0" y="28" width="308" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">temp</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.5]"><Template>%s%s<Parameter expression='((subText([COMPLICATION.TEXT], 0, 1) == "-") &amp;&amp; !(subText([COMPLICATION.TEXT], 0, 5) == "-0.0/")) ? "−" : ""' /><Parameter expression='((subText([COMPLICATION.TEXT], 3, 4) == "/" &amp;&amp; subText([COMPLICATION.TEXT], 1, 2) == ".") ? ((subText([COMPLICATION.TEXT], 2, 3) == "0") ? subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == "-") ? 1 : 0, 1) : subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == "-") ? 1 : 0, 3)) : ((subText([COMPLICATION.TEXT], 4, 5) == "/" &amp;&amp; subText([COMPLICATION.TEXT], 2, 3) == ".") ? ((subText([COMPLICATION.TEXT], 3, 4) == "0") ? subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == "-") ? 1 : 0, 2) : subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == "-") ? 1 : 0, 4)) : ((subText([COMPLICATION.TEXT], 5, 6) == "/" &amp;&amp; subText([COMPLICATION.TEXT], 3, 4) == ".") ? ((subText([COMPLICATION.TEXT], 4, 5) == "0") ? subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == "-") ? 1 : 0, 3) : subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == "-") ? 1 : 0, 5)) : ((subText([COMPLICATION.TEXT], 6, 7) == "/" &amp;&amp; subText([COMPLICATION.TEXT], 4, 5) == ".") ? ((subText([COMPLICATION.TEXT], 5, 6) == "0") ? subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == "-") ? 1 : 0, 4) : subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == "-") ? 1 : 0, 6)) : ""))))' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]"><Template>%s<Parameter expression='" "' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">batt</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.5]"><Template>%s<Parameter expression='[BATTERY_PERCENT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font></Text></PartText>
-<PartText x="13" y="74" width="308" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">temp</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s%s<Parameter expression='((subText([COMPLICATION.TEXT], 0, 1) == "-") &amp;&amp; !(subText([COMPLICATION.TEXT], 0, 5) == "-0.0/")) ? "−" : ""' /><Parameter expression='((subText([COMPLICATION.TEXT], 3, 4) == "/" &amp;&amp; subText([COMPLICATION.TEXT], 1, 2) == ".") ? ((subText([COMPLICATION.TEXT], 2, 3) == "0") ? subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == "-") ? 1 : 0, 1) : subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == "-") ? 1 : 0, 3)) : ((subText([COMPLICATION.TEXT], 4, 5) == "/" &amp;&amp; subText([COMPLICATION.TEXT], 2, 3) == ".") ? ((subText([COMPLICATION.TEXT], 3, 4) == "0") ? subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == "-") ? 1 : 0, 2) : subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == "-") ? 1 : 0, 4)) : ((subText([COMPLICATION.TEXT], 5, 6) == "/" &amp;&amp; subText([COMPLICATION.TEXT], 3, 4) == ".") ? ((subText([COMPLICATION.TEXT], 4, 5) == "0") ? subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == "-") ? 1 : 0, 3) : subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == "-") ? 1 : 0, 5)) : ((subText([COMPLICATION.TEXT], 6, 7) == "/" &amp;&amp; subText([COMPLICATION.TEXT], 4, 5) == ".") ? ((subText([COMPLICATION.TEXT], 5, 6) == "0") ? subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == "-") ? 1 : 0, 4) : subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == "-") ? 1 : 0, 6)) : ""))))' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]"><Template>%s<Parameter expression='" "' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">batt</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[BATTERY_PERCENT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font></Text></PartText>
-</Compare>
-<Default>
-<Condition><Expressions><Expression name="test">textLength([COMPLICATION.TEXT]) &gt; 0 &amp;&amp; textLength([COMPLICATION.TEXT]) &lt;= 5</Expression></Expressions>
-<Compare expression="test">
-<PartText x="0" y="28" width="308" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">temp</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.5]"><Template>%s<Parameter expression='[COMPLICATION.TEXT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]"><Template>%s<Parameter expression='" "' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">batt</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.5]"><Template>%s<Parameter expression='[BATTERY_PERCENT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font></Text></PartText>
-<PartText x="13" y="74" width="308" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">temp</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[COMPLICATION.TEXT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]"><Template>%s<Parameter expression='" "' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">batt</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[BATTERY_PERCENT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font></Text></PartText>
-</Compare>
-<Default>
-<PartText x="0" y="28" width="308" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">temp</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.4]">null</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]"><Template>%s<Parameter expression='" "' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">batt</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.5]"><Template>%s<Parameter expression='[BATTERY_PERCENT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font></Text></PartText>
-<PartText x="13" y="74" width="308" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">temp</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">null</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]"><Template>%s<Parameter expression='" "' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">batt</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[BATTERY_PERCENT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font></Text></PartText>
-</Default></Condition>
-</Default></Condition>
-        </Group>
-    </Complication>
-</ComplicationSlot>
-<!-- Line 4: the next event. -->
+<!-- The next event, under the readings. -->
+<Group name="shift" x="0" y="0" width="466" height="466"><Transform target="y" value="([CONFIGURATION.readings] == &quot;day&quot; || [CONFIGURATION.readings] == &quot;activity&quot;) ? 28 : 0" />
 <BooleanConfiguration id="ambientEvent">
 <BooleanOption id="TRUE">
 <PartText x="110" y="202" width="250" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">next</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.4]">null</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font></Text></PartText>
@@ -189,16 +108,53 @@
 <PartText x="110" y="202" width="250" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">next</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.4]">null</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font></Text></PartText>
 </BooleanOption>
 </BooleanConfiguration>
+</Group>
 <ComplicationSlot slotId="1" displayName="slot_event" x="110" y="202" width="263" height="158"
     supportedTypes="LONG_TEXT SHORT_TEXT EMPTY" isCustomizable="FALSE">
     <DefaultProviderPolicy defaultSystemProvider="NEXT_EVENT" defaultSystemProviderType="LONG_TEXT" />
     <BoundingBox x="0" y="0" width="263" height="158" />
     <Complication type="LONG_TEXT">
 <Group name="event" x="0" y="0" width="263" height="158">
+<Condition><Expressions><Expression name="test">[CONFIGURATION.readings] == "day" || [CONFIGURATION.readings] == "activity"</Expression></Expressions>
+<Compare expression="test">
+<PartDraw x="0" y="28" width="250" height="84" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Rectangle x="0" y="0" width="250" height="84"><Fill color="[CONFIGURATION.flavor.0]" /></Rectangle></PartDraw>
+<PartDraw x="13" y="74" width="250" height="84" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Rectangle x="0" y="0" width="250" height="84"><Fill color="#ff000000" /></Rectangle></PartDraw>
+</Compare>
+<Default>
 <PartDraw x="0" y="0" width="250" height="112" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Rectangle x="0" y="0" width="250" height="112"><Fill color="[CONFIGURATION.flavor.0]" /></Rectangle></PartDraw>
 <PartDraw x="13" y="46" width="250" height="112" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Rectangle x="0" y="0" width="250" height="112"><Fill color="#ff000000" /></Rectangle></PartDraw>
+</Default></Condition>
 <BooleanConfiguration id="ambientEvent">
 <BooleanOption id="TRUE">
+<Condition><Expressions><Expression name="test">[CONFIGURATION.readings] == "day" || [CONFIGURATION.readings] == "activity"</Expression></Expressions>
+<Compare expression="test">
+<Group name="lower" x="0" y="28" width="263" height="130">
+<Condition><Expressions><Expression name="test">textLength([COMPLICATION.TEXT]) &lt;= 13</Expression></Expressions>
+<Compare expression="test">
+<PartText x="0" y="0" width="250" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">next</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.7]"><Template>%s<Parameter expression='[COMPLICATION.TEXT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">")</Font></Text></PartText>
+<PartText x="13" y="46" width="250" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">next</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[COMPLICATION.TEXT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">")</Font></Text></PartText>
+<Condition><Expressions><Expression name="test">textLength([COMPLICATION.TITLE]) &gt; 0</Expression></Expressions>
+<Compare expression="test">
+<PartText x="0" y="28" width="250" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">at</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.7]"><Template>%s<Parameter expression='[COMPLICATION.TITLE]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">")</Font></Text></PartText>
+<PartText x="13" y="74" width="250" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">at</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[COMPLICATION.TITLE]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">")</Font></Text></PartText>
+</Compare>
+<Default>
+</Default></Condition>
+</Compare>
+<Default>
+<PartText x="0" y="0" width="250" height="56" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="2"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">next</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.7]"><Template>%s<Parameter expression='[COMPLICATION.TEXT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">")</Font></Text></PartText>
+<PartText x="13" y="46" width="250" height="56" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="START" ellipsis="TRUE" maxLines="2"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">next</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[COMPLICATION.TEXT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">")</Font></Text></PartText>
+<Condition><Expressions><Expression name="test">textLength([COMPLICATION.TITLE]) &gt; 0</Expression></Expressions>
+<Compare expression="test">
+<PartText x="0" y="56" width="250" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">at</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.7]"><Template>%s<Parameter expression='[COMPLICATION.TITLE]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">")</Font></Text></PartText>
+<PartText x="13" y="102" width="250" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">at</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[COMPLICATION.TITLE]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">")</Font></Text></PartText>
+</Compare>
+<Default>
+</Default></Condition>
+</Default></Condition>
+</Group>
+</Compare>
+<Default>
 <Condition><Expressions><Expression name="test">textLength([COMPLICATION.TEXT]) &lt;= 13</Expression></Expressions>
 <Compare expression="test">
 <PartText x="0" y="0" width="250" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">next</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.7]"><Template>%s<Parameter expression='[COMPLICATION.TEXT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">")</Font></Text></PartText>
@@ -236,8 +192,34 @@
 </Default></Condition>
 </Default></Condition>
 </Default></Condition>
+</Default></Condition>
 </BooleanOption>
 <BooleanOption id="FALSE">
+<Condition><Expressions><Expression name="test">[CONFIGURATION.readings] == "day" || [CONFIGURATION.readings] == "activity"</Expression></Expressions>
+<Compare expression="test">
+<Group name="lower" x="0" y="28" width="263" height="130">
+<Condition><Expressions><Expression name="test">textLength([COMPLICATION.TEXT]) &lt;= 13</Expression></Expressions>
+<Compare expression="test">
+<PartText x="0" y="0" width="250" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">next</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.7]"><Template>%s<Parameter expression='[COMPLICATION.TEXT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">")</Font></Text></PartText>
+<Condition><Expressions><Expression name="test">textLength([COMPLICATION.TITLE]) &gt; 0</Expression></Expressions>
+<Compare expression="test">
+<PartText x="0" y="28" width="250" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">at</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.7]"><Template>%s<Parameter expression='[COMPLICATION.TITLE]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">")</Font></Text></PartText>
+</Compare>
+<Default>
+</Default></Condition>
+</Compare>
+<Default>
+<PartText x="0" y="0" width="250" height="56" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="2"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">next</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.7]"><Template>%s<Parameter expression='[COMPLICATION.TEXT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">")</Font></Text></PartText>
+<Condition><Expressions><Expression name="test">textLength([COMPLICATION.TITLE]) &gt; 0</Expression></Expressions>
+<Compare expression="test">
+<PartText x="0" y="56" width="250" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">at</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.7]"><Template>%s<Parameter expression='[COMPLICATION.TITLE]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">")</Font></Text></PartText>
+</Compare>
+<Default>
+</Default></Condition>
+</Default></Condition>
+</Group>
+</Compare>
+<Default>
 <Condition><Expressions><Expression name="test">textLength([COMPLICATION.TEXT]) &lt;= 13</Expression></Expressions>
 <Compare expression="test">
 <PartText x="0" y="0" width="250" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">next</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.7]"><Template>%s<Parameter expression='[COMPLICATION.TEXT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">")</Font></Text></PartText>
@@ -269,16 +251,53 @@
 </Default></Condition>
 </Default></Condition>
 </Default></Condition>
+</Default></Condition>
 </BooleanOption>
 </BooleanConfiguration>
 </Group>
     </Complication>
     <Complication type="SHORT_TEXT">
 <Group name="event" x="0" y="0" width="263" height="158">
+<Condition><Expressions><Expression name="test">[CONFIGURATION.readings] == "day" || [CONFIGURATION.readings] == "activity"</Expression></Expressions>
+<Compare expression="test">
+<PartDraw x="0" y="28" width="250" height="84" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Rectangle x="0" y="0" width="250" height="84"><Fill color="[CONFIGURATION.flavor.0]" /></Rectangle></PartDraw>
+<PartDraw x="13" y="74" width="250" height="84" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Rectangle x="0" y="0" width="250" height="84"><Fill color="#ff000000" /></Rectangle></PartDraw>
+</Compare>
+<Default>
 <PartDraw x="0" y="0" width="250" height="112" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Rectangle x="0" y="0" width="250" height="112"><Fill color="[CONFIGURATION.flavor.0]" /></Rectangle></PartDraw>
 <PartDraw x="13" y="46" width="250" height="112" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Rectangle x="0" y="0" width="250" height="112"><Fill color="#ff000000" /></Rectangle></PartDraw>
+</Default></Condition>
 <BooleanConfiguration id="ambientEvent">
 <BooleanOption id="TRUE">
+<Condition><Expressions><Expression name="test">[CONFIGURATION.readings] == "day" || [CONFIGURATION.readings] == "activity"</Expression></Expressions>
+<Compare expression="test">
+<Group name="lower" x="0" y="28" width="263" height="130">
+<Condition><Expressions><Expression name="test">textLength([COMPLICATION.TITLE]) &lt;= 13</Expression></Expressions>
+<Compare expression="test">
+<PartText x="0" y="0" width="250" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">next</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.7]"><Template>%s<Parameter expression='[COMPLICATION.TITLE]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">")</Font></Text></PartText>
+<PartText x="13" y="46" width="250" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">next</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[COMPLICATION.TITLE]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">")</Font></Text></PartText>
+<Condition><Expressions><Expression name="test">textLength([COMPLICATION.TEXT]) &gt; 0</Expression></Expressions>
+<Compare expression="test">
+<PartText x="0" y="28" width="250" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">at</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.7]"><Template>%s<Parameter expression='[COMPLICATION.TEXT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">")</Font></Text></PartText>
+<PartText x="13" y="74" width="250" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">at</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[COMPLICATION.TEXT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">")</Font></Text></PartText>
+</Compare>
+<Default>
+</Default></Condition>
+</Compare>
+<Default>
+<PartText x="0" y="0" width="250" height="56" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="2"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">next</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.7]"><Template>%s<Parameter expression='[COMPLICATION.TITLE]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">")</Font></Text></PartText>
+<PartText x="13" y="46" width="250" height="56" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="START" ellipsis="TRUE" maxLines="2"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">next</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[COMPLICATION.TITLE]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">")</Font></Text></PartText>
+<Condition><Expressions><Expression name="test">textLength([COMPLICATION.TEXT]) &gt; 0</Expression></Expressions>
+<Compare expression="test">
+<PartText x="0" y="56" width="250" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">at</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.7]"><Template>%s<Parameter expression='[COMPLICATION.TEXT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">")</Font></Text></PartText>
+<PartText x="13" y="102" width="250" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">at</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[COMPLICATION.TEXT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">")</Font></Text></PartText>
+</Compare>
+<Default>
+</Default></Condition>
+</Default></Condition>
+</Group>
+</Compare>
+<Default>
 <Condition><Expressions><Expression name="test">textLength([COMPLICATION.TITLE]) &lt;= 13</Expression></Expressions>
 <Compare expression="test">
 <PartText x="0" y="0" width="250" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">next</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.7]"><Template>%s<Parameter expression='[COMPLICATION.TITLE]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">")</Font></Text></PartText>
@@ -316,8 +335,34 @@
 </Default></Condition>
 </Default></Condition>
 </Default></Condition>
+</Default></Condition>
 </BooleanOption>
 <BooleanOption id="FALSE">
+<Condition><Expressions><Expression name="test">[CONFIGURATION.readings] == "day" || [CONFIGURATION.readings] == "activity"</Expression></Expressions>
+<Compare expression="test">
+<Group name="lower" x="0" y="28" width="263" height="130">
+<Condition><Expressions><Expression name="test">textLength([COMPLICATION.TITLE]) &lt;= 13</Expression></Expressions>
+<Compare expression="test">
+<PartText x="0" y="0" width="250" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">next</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.7]"><Template>%s<Parameter expression='[COMPLICATION.TITLE]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">")</Font></Text></PartText>
+<Condition><Expressions><Expression name="test">textLength([COMPLICATION.TEXT]) &gt; 0</Expression></Expressions>
+<Compare expression="test">
+<PartText x="0" y="28" width="250" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">at</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.7]"><Template>%s<Parameter expression='[COMPLICATION.TEXT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">")</Font></Text></PartText>
+</Compare>
+<Default>
+</Default></Condition>
+</Compare>
+<Default>
+<PartText x="0" y="0" width="250" height="56" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="2"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">next</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.7]"><Template>%s<Parameter expression='[COMPLICATION.TITLE]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">")</Font></Text></PartText>
+<Condition><Expressions><Expression name="test">textLength([COMPLICATION.TEXT]) &gt; 0</Expression></Expressions>
+<Compare expression="test">
+<PartText x="0" y="56" width="250" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">at</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.7]"><Template>%s<Parameter expression='[COMPLICATION.TEXT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">")</Font></Text></PartText>
+</Compare>
+<Default>
+</Default></Condition>
+</Default></Condition>
+</Group>
+</Compare>
+<Default>
 <Condition><Expressions><Expression name="test">textLength([COMPLICATION.TITLE]) &lt;= 13</Expression></Expressions>
 <Compare expression="test">
 <PartText x="0" y="0" width="250" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">next</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">("</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.7]"><Template>%s<Parameter expression='[COMPLICATION.TITLE]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">")</Font></Text></PartText>
@@ -349,93 +394,273 @@
 </Default></Condition>
 </Default></Condition>
 </Default></Condition>
+</Default></Condition>
 </BooleanOption>
 </BooleanConfiguration>
 </Group>
     </Complication>
 </ComplicationSlot>
+<!-- Lines 3 and 4: the readings. -->
+<ListConfiguration id="readings">
+<ListOption id="essentials">
+<PartText x="110" y="170" width="308" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">temp</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.4]">null</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]"><Template>%s<Parameter expression='&quot; &quot;' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">batt</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.5]"><Template>%s<Parameter expression='[BATTERY_PERCENT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font></Text></PartText>
+<PartText x="123" y="216" width="308" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">temp</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">null</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]"><Template>%s<Parameter expression='&quot; &quot;' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">batt</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[BATTERY_PERCENT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font></Text></PartText>
+</ListOption>
+<ListOption id="day">
+<PartText x="110" y="170" width="308" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">temp</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.4]">null</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]"><Template>%s<Parameter expression='&quot; &quot;' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">batt</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.5]"><Template>%s<Parameter expression='[BATTERY_PERCENT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font></Text></PartText>
+<PartText x="123" y="216" width="308" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">temp</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">null</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]"><Template>%s<Parameter expression='&quot; &quot;' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">batt</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[BATTERY_PERCENT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font></Text></PartText>
+<Condition><Expressions><Expression name="test">[HEART_RATE] &gt; 0</Expression></Expressions>
+<Compare expression="test">
+<PartText x="110" y="198" width="308" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">steps</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.5]"><Template>%s<Parameter expression='[STEP_COUNT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]"><Template>%s<Parameter expression='&quot; &quot;' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">bpm</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.5]"><Template>%s<Parameter expression='[HEART_RATE]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font></Text></PartText>
+<PartText x="123" y="244" width="308" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">steps</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[STEP_COUNT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]"><Template>%s<Parameter expression='&quot; &quot;' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">bpm</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[HEART_RATE]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font></Text></PartText>
+</Compare>
+<Default>
+<PartText x="110" y="198" width="308" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">steps</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.5]"><Template>%s<Parameter expression='[STEP_COUNT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]"><Template>%s<Parameter expression='&quot; &quot;' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">bpm</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.4]">null</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font></Text></PartText>
+<PartText x="123" y="244" width="308" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">steps</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[STEP_COUNT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]"><Template>%s<Parameter expression='&quot; &quot;' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">bpm</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">null</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font></Text></PartText>
+</Default></Condition>
+</ListOption>
+<ListOption id="activity">
+<Condition><Expressions><Expression name="test">[HEART_RATE] &gt; 0</Expression></Expressions>
+<Compare expression="test">
+<PartText x="110" y="170" width="308" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">steps</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.5]"><Template>%s<Parameter expression='[STEP_COUNT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]"><Template>%s<Parameter expression='&quot; &quot;' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">bpm</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.5]"><Template>%s<Parameter expression='[HEART_RATE]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font></Text></PartText>
+<PartText x="123" y="216" width="308" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">steps</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[STEP_COUNT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]"><Template>%s<Parameter expression='&quot; &quot;' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">bpm</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[HEART_RATE]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font></Text></PartText>
+</Compare>
+<Default>
+<PartText x="110" y="170" width="308" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">steps</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.5]"><Template>%s<Parameter expression='[STEP_COUNT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]"><Template>%s<Parameter expression='&quot; &quot;' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">bpm</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.4]">null</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font></Text></PartText>
+<PartText x="123" y="216" width="308" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">steps</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[STEP_COUNT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]"><Template>%s<Parameter expression='&quot; &quot;' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">bpm</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">null</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font></Text></PartText>
+</Default></Condition>
+<PartText x="110" y="198" width="308" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">batt</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.5]"><Template>%s<Parameter expression='[BATTERY_PERCENT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font></Text></PartText>
+<PartText x="123" y="244" width="308" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">batt</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[BATTERY_PERCENT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font></Text></PartText>
+</ListOption>
+<ListOption id="battery">
+<PartText x="110" y="170" width="308" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">batt</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.5]"><Template>%s<Parameter expression='[BATTERY_PERCENT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font></Text></PartText>
+<PartText x="123" y="216" width="308" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">batt</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[BATTERY_PERCENT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font></Text></PartText>
+</ListOption>
+</ListConfiguration>
+<ComplicationSlot slotId="0" displayName="slot_weather" x="110" y="142" width="321" height="130"
+    supportedTypes="SHORT_TEXT EMPTY" isCustomizable="FALSE">
+    <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"
+        primaryProvider="com.xiaomi.wearweather/com.xiaomi.wearweather.view.WeatherComplicationService" primaryProviderType="SHORT_TEXT" />
+    <BoundingBox x="0" y="0" width="321" height="130" />
+    <Complication type="SHORT_TEXT">
+        <Group name="reading" x="0" y="0" width="321" height="130">
+<ListConfiguration id="readings">
+<ListOption id="essentials">
+<PartDraw x="0" y="28" width="308" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Rectangle x="0" y="0" width="308" height="28"><Fill color="[CONFIGURATION.flavor.0]" /></Rectangle></PartDraw>
+<PartDraw x="13" y="74" width="308" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Rectangle x="0" y="0" width="308" height="28"><Fill color="#ff000000" /></Rectangle></PartDraw>
+<Condition><Expressions><Expression name="test">(textLength([COMPLICATION.TEXT]) &gt; 60) &amp;&amp; ((subText([COMPLICATION.TEXT], 3, 4) == "/" &amp;&amp; subText([COMPLICATION.TEXT], 1, 2) == ".") || (subText([COMPLICATION.TEXT], 4, 5) == "/" &amp;&amp; subText([COMPLICATION.TEXT], 2, 3) == ".") || (subText([COMPLICATION.TEXT], 5, 6) == "/" &amp;&amp; subText([COMPLICATION.TEXT], 3, 4) == ".") || (subText([COMPLICATION.TEXT], 6, 7) == "/" &amp;&amp; subText([COMPLICATION.TEXT], 4, 5) == "."))</Expression></Expressions>
+<Compare expression="test">
+<PartText x="0" y="28" width="308" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">temp</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.5]"><Template>%s%s<Parameter expression='((subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) &amp;&amp; !(subText([COMPLICATION.TEXT], 0, 5) == &quot;-0.0/&quot;)) ? &quot;−&quot; : &quot;&quot;' /><Parameter expression='((subText([COMPLICATION.TEXT], 3, 4) == &quot;/&quot; &amp;&amp; subText([COMPLICATION.TEXT], 1, 2) == &quot;.&quot;) ? ((subText([COMPLICATION.TEXT], 2, 3) == &quot;0&quot;) ? subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 1) : subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 3)) : ((subText([COMPLICATION.TEXT], 4, 5) == &quot;/&quot; &amp;&amp; subText([COMPLICATION.TEXT], 2, 3) == &quot;.&quot;) ? ((subText([COMPLICATION.TEXT], 3, 4) == &quot;0&quot;) ? subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 2) : subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 4)) : ((subText([COMPLICATION.TEXT], 5, 6) == &quot;/&quot; &amp;&amp; subText([COMPLICATION.TEXT], 3, 4) == &quot;.&quot;) ? ((subText([COMPLICATION.TEXT], 4, 5) == &quot;0&quot;) ? subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 3) : subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 5)) : ((subText([COMPLICATION.TEXT], 6, 7) == &quot;/&quot; &amp;&amp; subText([COMPLICATION.TEXT], 4, 5) == &quot;.&quot;) ? ((subText([COMPLICATION.TEXT], 5, 6) == &quot;0&quot;) ? subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 4) : subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 6)) : &quot;&quot;))))' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]"><Template>%s<Parameter expression='&quot; &quot;' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">batt</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.5]"><Template>%s<Parameter expression='[BATTERY_PERCENT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font></Text></PartText>
+<PartText x="13" y="74" width="308" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">temp</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s%s<Parameter expression='((subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) &amp;&amp; !(subText([COMPLICATION.TEXT], 0, 5) == &quot;-0.0/&quot;)) ? &quot;−&quot; : &quot;&quot;' /><Parameter expression='((subText([COMPLICATION.TEXT], 3, 4) == &quot;/&quot; &amp;&amp; subText([COMPLICATION.TEXT], 1, 2) == &quot;.&quot;) ? ((subText([COMPLICATION.TEXT], 2, 3) == &quot;0&quot;) ? subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 1) : subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 3)) : ((subText([COMPLICATION.TEXT], 4, 5) == &quot;/&quot; &amp;&amp; subText([COMPLICATION.TEXT], 2, 3) == &quot;.&quot;) ? ((subText([COMPLICATION.TEXT], 3, 4) == &quot;0&quot;) ? subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 2) : subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 4)) : ((subText([COMPLICATION.TEXT], 5, 6) == &quot;/&quot; &amp;&amp; subText([COMPLICATION.TEXT], 3, 4) == &quot;.&quot;) ? ((subText([COMPLICATION.TEXT], 4, 5) == &quot;0&quot;) ? subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 3) : subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 5)) : ((subText([COMPLICATION.TEXT], 6, 7) == &quot;/&quot; &amp;&amp; subText([COMPLICATION.TEXT], 4, 5) == &quot;.&quot;) ? ((subText([COMPLICATION.TEXT], 5, 6) == &quot;0&quot;) ? subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 4) : subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 6)) : &quot;&quot;))))' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]"><Template>%s<Parameter expression='&quot; &quot;' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">batt</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[BATTERY_PERCENT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font></Text></PartText>
+</Compare>
+<Default>
+<PartText x="0" y="28" width="308" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">temp</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.4]">null</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]"><Template>%s<Parameter expression='&quot; &quot;' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">batt</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.5]"><Template>%s<Parameter expression='[BATTERY_PERCENT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font></Text></PartText>
+<PartText x="13" y="74" width="308" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">temp</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">null</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]"><Template>%s<Parameter expression='&quot; &quot;' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">batt</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[BATTERY_PERCENT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font></Text></PartText>
+</Default></Condition>
+</ListOption>
+<ListOption id="day">
+<PartDraw x="0" y="28" width="308" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Rectangle x="0" y="0" width="308" height="28"><Fill color="[CONFIGURATION.flavor.0]" /></Rectangle></PartDraw>
+<PartDraw x="13" y="74" width="308" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Rectangle x="0" y="0" width="308" height="28"><Fill color="#ff000000" /></Rectangle></PartDraw>
+<Condition><Expressions><Expression name="test">(textLength([COMPLICATION.TEXT]) &gt; 60) &amp;&amp; ((subText([COMPLICATION.TEXT], 3, 4) == "/" &amp;&amp; subText([COMPLICATION.TEXT], 1, 2) == ".") || (subText([COMPLICATION.TEXT], 4, 5) == "/" &amp;&amp; subText([COMPLICATION.TEXT], 2, 3) == ".") || (subText([COMPLICATION.TEXT], 5, 6) == "/" &amp;&amp; subText([COMPLICATION.TEXT], 3, 4) == ".") || (subText([COMPLICATION.TEXT], 6, 7) == "/" &amp;&amp; subText([COMPLICATION.TEXT], 4, 5) == "."))</Expression></Expressions>
+<Compare expression="test">
+<PartText x="0" y="28" width="308" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">temp</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.5]"><Template>%s%s<Parameter expression='((subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) &amp;&amp; !(subText([COMPLICATION.TEXT], 0, 5) == &quot;-0.0/&quot;)) ? &quot;−&quot; : &quot;&quot;' /><Parameter expression='((subText([COMPLICATION.TEXT], 3, 4) == &quot;/&quot; &amp;&amp; subText([COMPLICATION.TEXT], 1, 2) == &quot;.&quot;) ? ((subText([COMPLICATION.TEXT], 2, 3) == &quot;0&quot;) ? subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 1) : subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 3)) : ((subText([COMPLICATION.TEXT], 4, 5) == &quot;/&quot; &amp;&amp; subText([COMPLICATION.TEXT], 2, 3) == &quot;.&quot;) ? ((subText([COMPLICATION.TEXT], 3, 4) == &quot;0&quot;) ? subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 2) : subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 4)) : ((subText([COMPLICATION.TEXT], 5, 6) == &quot;/&quot; &amp;&amp; subText([COMPLICATION.TEXT], 3, 4) == &quot;.&quot;) ? ((subText([COMPLICATION.TEXT], 4, 5) == &quot;0&quot;) ? subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 3) : subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 5)) : ((subText([COMPLICATION.TEXT], 6, 7) == &quot;/&quot; &amp;&amp; subText([COMPLICATION.TEXT], 4, 5) == &quot;.&quot;) ? ((subText([COMPLICATION.TEXT], 5, 6) == &quot;0&quot;) ? subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 4) : subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 6)) : &quot;&quot;))))' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]"><Template>%s<Parameter expression='&quot; &quot;' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">batt</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.5]"><Template>%s<Parameter expression='[BATTERY_PERCENT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font></Text></PartText>
+<PartText x="13" y="74" width="308" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">temp</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s%s<Parameter expression='((subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) &amp;&amp; !(subText([COMPLICATION.TEXT], 0, 5) == &quot;-0.0/&quot;)) ? &quot;−&quot; : &quot;&quot;' /><Parameter expression='((subText([COMPLICATION.TEXT], 3, 4) == &quot;/&quot; &amp;&amp; subText([COMPLICATION.TEXT], 1, 2) == &quot;.&quot;) ? ((subText([COMPLICATION.TEXT], 2, 3) == &quot;0&quot;) ? subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 1) : subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 3)) : ((subText([COMPLICATION.TEXT], 4, 5) == &quot;/&quot; &amp;&amp; subText([COMPLICATION.TEXT], 2, 3) == &quot;.&quot;) ? ((subText([COMPLICATION.TEXT], 3, 4) == &quot;0&quot;) ? subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 2) : subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 4)) : ((subText([COMPLICATION.TEXT], 5, 6) == &quot;/&quot; &amp;&amp; subText([COMPLICATION.TEXT], 3, 4) == &quot;.&quot;) ? ((subText([COMPLICATION.TEXT], 4, 5) == &quot;0&quot;) ? subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 3) : subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 5)) : ((subText([COMPLICATION.TEXT], 6, 7) == &quot;/&quot; &amp;&amp; subText([COMPLICATION.TEXT], 4, 5) == &quot;.&quot;) ? ((subText([COMPLICATION.TEXT], 5, 6) == &quot;0&quot;) ? subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 4) : subText([COMPLICATION.TEXT], (subText([COMPLICATION.TEXT], 0, 1) == &quot;-&quot;) ? 1 : 0, 6)) : &quot;&quot;))))' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]"><Template>%s<Parameter expression='&quot; &quot;' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">batt</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[BATTERY_PERCENT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font></Text></PartText>
+</Compare>
+<Default>
+<PartText x="0" y="28" width="308" height="28" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">temp</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.4]">null</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]"><Template>%s<Parameter expression='&quot; &quot;' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.6]">batt</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.5]"><Template>%s<Parameter expression='[BATTERY_PERCENT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.2]">)</Font></Text></PartText>
+<PartText x="13" y="74" width="308" height="28" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255" /><Text align="START" ellipsis="TRUE" maxLines="1"><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">temp</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">null</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]"><Template>%s<Parameter expression='&quot; &quot;' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">batt</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">(</Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.11]"><Template>%s<Parameter expression='[BATTERY_PERCENT]' /></Template></Font><Font family="jetbrains_mono_regular" size="19" color="[CONFIGURATION.flavor.12]">)</Font></Text></PartText>
+</Default></Condition>
+</ListOption>
+<ListOption id="activity">
+</ListOption>
+<ListOption id="battery">
+</ListOption>
+</ListConfiguration>
+        </Group>
+    </Complication>
+</ComplicationSlot>
 <!-- Shortcuts. -->
 <Group name="shortcuts" x="0" y="0" width="466" height="466" alpha="255"><Variant mode="AMBIENT" target="alpha" value="0" />
-<ListConfiguration id="count">
-<ListOption id="5">
+<ListConfiguration id="shortcuts">
+<ListOption id="daily">
 <PartDraw x="0" y="0" width="466" height="466">
     <Arc centerX="233.0" centerY="233.0" width="350" height="350" startAngle="96" endAngle="264" direction="CLOCKWISE">
         <Stroke color="[CONFIGURATION.flavor.10]" thickness="2" />
     </Arc>
 </PartDraw>
+<Group name="store" x="32" y="252" width="70" height="70">
+    <PartDraw x="0" y="0" width="70" height="70">
+        <Launch target="com.android.vending" />
+        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
+    </PartDraw>
+    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
+        <Image resource="ic_store" />
+    </PartImage>
+</Group>
+<Group name="listen" x="95" y="340" width="70" height="70">
+    <PartDraw x="0" y="0" width="70" height="70">
+        <Launch target="com.shazam.android" />
+        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
+    </PartDraw>
+    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
+        <Image resource="ic_listen" />
+    </PartImage>
+</Group>
+<Group name="music" x="198" y="373" width="70" height="70">
+    <PartDraw x="0" y="0" width="70" height="70">
+        <Launch target="com.google.android.apps.youtube.music" />
+        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
+    </PartDraw>
+    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
+        <Image resource="ic_music" />
+    </PartImage>
+</Group>
+<Group name="map" x="301" y="340" width="70" height="70">
+    <PartDraw x="0" y="0" width="70" height="70">
+        <Launch target="com.google.android.apps.maps" />
+        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
+    </PartDraw>
+    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
+        <Image resource="ic_map" />
+    </PartImage>
+</Group>
+<Group name="wallet" x="364" y="252" width="70" height="70">
+    <PartDraw x="0" y="0" width="70" height="70">
+        <Launch target="com.google.android.apps.walletnfcrel" />
+        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
+    </PartDraw>
+    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
+        <Image resource="ic_wallet" />
+    </PartImage>
+</Group>
 </ListOption>
-<ListOption id="4">
-<PartDraw x="0" y="0" width="466" height="466">
-    <Arc centerX="233.0" centerY="233.0" width="350" height="350" startAngle="114" endAngle="246" direction="CLOCKWISE">
-        <Stroke color="[CONFIGURATION.flavor.10]" thickness="2" />
-    </Arc>
-</PartDraw>
-</ListOption>
-<ListOption id="3">
+<ListOption id="music">
 <PartDraw x="0" y="0" width="466" height="466">
     <Arc centerX="233.0" centerY="233.0" width="350" height="350" startAngle="132" endAngle="228" direction="CLOCKWISE">
         <Stroke color="[CONFIGURATION.flavor.10]" thickness="2" />
     </Arc>
 </PartDraw>
+<Group name="listen" x="95" y="340" width="70" height="70">
+    <PartDraw x="0" y="0" width="70" height="70">
+        <Launch target="com.shazam.android" />
+        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
+    </PartDraw>
+    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
+        <Image resource="ic_listen" />
+    </PartImage>
+</Group>
+<Group name="music" x="198" y="373" width="70" height="70">
+    <PartDraw x="0" y="0" width="70" height="70">
+        <Launch target="com.google.android.apps.youtube.music" />
+        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
+    </PartDraw>
+    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
+        <Image resource="ic_music" />
+    </PartImage>
+</Group>
+<Group name="soundcloud" x="301" y="340" width="70" height="70">
+    <PartDraw x="0" y="0" width="70" height="70">
+        <Launch target="com.soundcloud.android" />
+        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
+    </PartDraw>
+    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
+        <Image resource="ic_soundcloud" />
+    </PartImage>
+</Group>
 </ListOption>
-<ListOption id="2">
+<ListOption id="out">
+<PartDraw x="0" y="0" width="466" height="466">
+    <Arc centerX="233.0" centerY="233.0" width="350" height="350" startAngle="114" endAngle="246" direction="CLOCKWISE">
+        <Stroke color="[CONFIGURATION.flavor.10]" thickness="2" />
+    </Arc>
+</PartDraw>
+<Group name="map" x="56" y="301" width="70" height="70">
+    <PartDraw x="0" y="0" width="70" height="70">
+        <Launch target="com.google.android.apps.maps" />
+        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
+    </PartDraw>
+    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
+        <Image resource="ic_map" />
+    </PartImage>
+</Group>
+<Group name="wallet" x="144" y="364" width="70" height="70">
+    <PartDraw x="0" y="0" width="70" height="70">
+        <Launch target="com.google.android.apps.walletnfcrel" />
+        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
+    </PartDraw>
+    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
+        <Image resource="ic_wallet" />
+    </PartImage>
+</Group>
+<Group name="camera" x="252" y="364" width="70" height="70">
+    <PartDraw x="0" y="0" width="70" height="70">
+        <Launch target="com.xiaomi.wear.camera" />
+        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
+    </PartDraw>
+    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
+        <Image resource="ic_camera" />
+    </PartImage>
+</Group>
+<Group name="compass" x="340" y="301" width="70" height="70">
+    <PartDraw x="0" y="0" width="70" height="70">
+        <Launch target="com.xiaomi.wearcompass" />
+        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
+    </PartDraw>
+    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
+        <Image resource="ic_compass" />
+    </PartImage>
+</Group>
+</ListOption>
+<ListOption id="notes">
+<PartDraw x="0" y="0" width="466" height="466">
+    <Arc centerX="233.0" centerY="233.0" width="350" height="350" startAngle="114" endAngle="246" direction="CLOCKWISE">
+        <Stroke color="[CONFIGURATION.flavor.10]" thickness="2" />
+    </Arc>
+</PartDraw>
+<Group name="gmail" x="56" y="301" width="70" height="70">
+    <PartDraw x="0" y="0" width="70" height="70">
+        <Launch target="com.google.android.gm" />
+        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
+    </PartDraw>
+    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
+        <Image resource="ic_gmail" />
+    </PartImage>
+</Group>
+<Group name="keep" x="144" y="364" width="70" height="70">
+    <PartDraw x="0" y="0" width="70" height="70">
+        <Launch target="com.google.android.keep" />
+        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
+    </PartDraw>
+    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
+        <Image resource="ic_keep" />
+    </PartImage>
+</Group>
+<Group name="messages" x="252" y="364" width="70" height="70">
+    <PartDraw x="0" y="0" width="70" height="70">
+        <Launch target="com.google.android.apps.messaging" />
+        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
+    </PartDraw>
+    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
+        <Image resource="ic_messages" />
+    </PartImage>
+</Group>
+<Group name="recorder" x="340" y="301" width="70" height="70">
+    <PartDraw x="0" y="0" width="70" height="70">
+        <Launch target="com.xiaomi.recorder" />
+        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
+    </PartDraw>
+    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
+        <Image resource="ic_recorder" />
+    </PartImage>
+</Group>
+</ListOption>
+<ListOption id="minimal">
 <PartDraw x="0" y="0" width="466" height="466">
     <Arc centerX="233.0" centerY="233.0" width="350" height="350" startAngle="144" endAngle="216" direction="CLOCKWISE">
         <Stroke color="[CONFIGURATION.flavor.10]" thickness="2" />
     </Arc>
 </PartDraw>
-</ListOption>
-</ListConfiguration>
-<Group name="shortcut1" x="32" y="252" width="70" height="70">
-    <Transform target="x" value="[CONFIGURATION.count] == 2 ? 127 : ([CONFIGURATION.count] == 3 ? 95 : ([CONFIGURATION.count] == 4 ? 56 : ([CONFIGURATION.count] == 5 ? 32 : (536))))" />
-    <Transform target="y" value="[CONFIGURATION.count] == 2 ? 358 : ([CONFIGURATION.count] == 3 ? 340 : ([CONFIGURATION.count] == 4 ? 301 : ([CONFIGURATION.count] == 5 ? 252 : (536))))" />
-<ListConfiguration id="shortcut1">
-<ListOption id="store">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.android.vending" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_store" />
-    </PartImage>
-</ListOption>
-<ListOption id="listen">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.shazam.android" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_listen" />
-    </PartImage>
-</ListOption>
-<ListOption id="music">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.apps.youtube.music" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_music" />
-    </PartImage>
-</ListOption>
-<ListOption id="map">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.apps.maps" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_map" />
-    </PartImage>
-</ListOption>
-<ListOption id="wallet">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.apps.walletnfcrel" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_wallet" />
-    </PartImage>
-</ListOption>
-<ListOption id="launcher">
+<Group name="launcher" x="127" y="358" width="70" height="70">
     <PartDraw x="0" y="0" width="70" height="70">
         <Launch target="com.xiaomi.wearos.sysui/com.google.android.clockwork.sysui.experiences.globallauncher.AllAppsLauncherActivity" />
         <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
@@ -443,113 +668,8 @@
     <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
         <Image resource="ic_launcher" />
     </PartImage>
-</ListOption>
-<ListOption id="recorder">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.xiaomi.recorder" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_recorder" />
-    </PartImage>
-</ListOption>
-<ListOption id="compass">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.xiaomi.wearcompass" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_compass" />
-    </PartImage>
-</ListOption>
-<ListOption id="soundcloud">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.soundcloud.android" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_soundcloud" />
-    </PartImage>
-</ListOption>
-<ListOption id="gmail">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.gm" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_gmail" />
-    </PartImage>
-</ListOption>
-<ListOption id="keep">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.keep" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_keep" />
-    </PartImage>
-</ListOption>
-<ListOption id="messages">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.apps.messaging" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_messages" />
-    </PartImage>
-</ListOption>
-<ListOption id="camera">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.xiaomi.wear.camera" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_camera" />
-    </PartImage>
-</ListOption>
-</ListConfiguration>
 </Group>
-<Group name="shortcut2" x="95" y="340" width="70" height="70">
-    <Transform target="x" value="[CONFIGURATION.count] == 2 ? 269 : ([CONFIGURATION.count] == 3 ? 198 : ([CONFIGURATION.count] == 4 ? 144 : ([CONFIGURATION.count] == 5 ? 95 : (536))))" />
-    <Transform target="y" value="[CONFIGURATION.count] == 2 ? 358 : ([CONFIGURATION.count] == 3 ? 373 : ([CONFIGURATION.count] == 4 ? 364 : ([CONFIGURATION.count] == 5 ? 340 : (536))))" />
-<ListConfiguration id="shortcut2">
-<ListOption id="store">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.android.vending" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_store" />
-    </PartImage>
-</ListOption>
-<ListOption id="listen">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.shazam.android" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_listen" />
-    </PartImage>
-</ListOption>
-<ListOption id="music">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.apps.youtube.music" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_music" />
-    </PartImage>
-</ListOption>
-<ListOption id="map">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.apps.maps" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_map" />
-    </PartImage>
-</ListOption>
-<ListOption id="wallet">
+<Group name="wallet" x="269" y="358" width="70" height="70">
     <PartDraw x="0" y="0" width="70" height="70">
         <Launch target="com.google.android.apps.walletnfcrel" />
         <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
@@ -557,450 +677,9 @@
     <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
         <Image resource="ic_wallet" />
     </PartImage>
-</ListOption>
-<ListOption id="launcher">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.xiaomi.wearos.sysui/com.google.android.clockwork.sysui.experiences.globallauncher.AllAppsLauncherActivity" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_launcher" />
-    </PartImage>
-</ListOption>
-<ListOption id="recorder">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.xiaomi.recorder" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_recorder" />
-    </PartImage>
-</ListOption>
-<ListOption id="compass">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.xiaomi.wearcompass" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_compass" />
-    </PartImage>
-</ListOption>
-<ListOption id="soundcloud">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.soundcloud.android" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_soundcloud" />
-    </PartImage>
-</ListOption>
-<ListOption id="gmail">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.gm" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_gmail" />
-    </PartImage>
-</ListOption>
-<ListOption id="keep">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.keep" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_keep" />
-    </PartImage>
-</ListOption>
-<ListOption id="messages">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.apps.messaging" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_messages" />
-    </PartImage>
-</ListOption>
-<ListOption id="camera">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.xiaomi.wear.camera" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_camera" />
-    </PartImage>
+</Group>
 </ListOption>
 </ListConfiguration>
-</Group>
-<Group name="shortcut3" x="198" y="373" width="70" height="70">
-    <Transform target="x" value="[CONFIGURATION.count] == 3 ? 301 : ([CONFIGURATION.count] == 4 ? 252 : ([CONFIGURATION.count] == 5 ? 198 : (536)))" />
-    <Transform target="y" value="[CONFIGURATION.count] == 3 ? 340 : ([CONFIGURATION.count] == 4 ? 364 : ([CONFIGURATION.count] == 5 ? 373 : (536)))" />
-<ListConfiguration id="shortcut3">
-<ListOption id="store">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.android.vending" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_store" />
-    </PartImage>
-</ListOption>
-<ListOption id="listen">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.shazam.android" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_listen" />
-    </PartImage>
-</ListOption>
-<ListOption id="music">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.apps.youtube.music" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_music" />
-    </PartImage>
-</ListOption>
-<ListOption id="map">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.apps.maps" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_map" />
-    </PartImage>
-</ListOption>
-<ListOption id="wallet">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.apps.walletnfcrel" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_wallet" />
-    </PartImage>
-</ListOption>
-<ListOption id="launcher">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.xiaomi.wearos.sysui/com.google.android.clockwork.sysui.experiences.globallauncher.AllAppsLauncherActivity" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_launcher" />
-    </PartImage>
-</ListOption>
-<ListOption id="recorder">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.xiaomi.recorder" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_recorder" />
-    </PartImage>
-</ListOption>
-<ListOption id="compass">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.xiaomi.wearcompass" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_compass" />
-    </PartImage>
-</ListOption>
-<ListOption id="soundcloud">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.soundcloud.android" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_soundcloud" />
-    </PartImage>
-</ListOption>
-<ListOption id="gmail">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.gm" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_gmail" />
-    </PartImage>
-</ListOption>
-<ListOption id="keep">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.keep" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_keep" />
-    </PartImage>
-</ListOption>
-<ListOption id="messages">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.apps.messaging" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_messages" />
-    </PartImage>
-</ListOption>
-<ListOption id="camera">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.xiaomi.wear.camera" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_camera" />
-    </PartImage>
-</ListOption>
-</ListConfiguration>
-</Group>
-<Group name="shortcut4" x="301" y="340" width="70" height="70">
-    <Transform target="x" value="[CONFIGURATION.count] == 4 ? 340 : ([CONFIGURATION.count] == 5 ? 301 : (536))" />
-    <Transform target="y" value="[CONFIGURATION.count] == 4 ? 301 : ([CONFIGURATION.count] == 5 ? 340 : (536))" />
-<ListConfiguration id="shortcut4">
-<ListOption id="store">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.android.vending" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_store" />
-    </PartImage>
-</ListOption>
-<ListOption id="listen">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.shazam.android" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_listen" />
-    </PartImage>
-</ListOption>
-<ListOption id="music">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.apps.youtube.music" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_music" />
-    </PartImage>
-</ListOption>
-<ListOption id="map">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.apps.maps" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_map" />
-    </PartImage>
-</ListOption>
-<ListOption id="wallet">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.apps.walletnfcrel" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_wallet" />
-    </PartImage>
-</ListOption>
-<ListOption id="launcher">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.xiaomi.wearos.sysui/com.google.android.clockwork.sysui.experiences.globallauncher.AllAppsLauncherActivity" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_launcher" />
-    </PartImage>
-</ListOption>
-<ListOption id="recorder">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.xiaomi.recorder" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_recorder" />
-    </PartImage>
-</ListOption>
-<ListOption id="compass">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.xiaomi.wearcompass" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_compass" />
-    </PartImage>
-</ListOption>
-<ListOption id="soundcloud">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.soundcloud.android" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_soundcloud" />
-    </PartImage>
-</ListOption>
-<ListOption id="gmail">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.gm" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_gmail" />
-    </PartImage>
-</ListOption>
-<ListOption id="keep">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.keep" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_keep" />
-    </PartImage>
-</ListOption>
-<ListOption id="messages">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.apps.messaging" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_messages" />
-    </PartImage>
-</ListOption>
-<ListOption id="camera">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.xiaomi.wear.camera" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_camera" />
-    </PartImage>
-</ListOption>
-</ListConfiguration>
-</Group>
-<Group name="shortcut5" x="364" y="252" width="70" height="70">
-    <Transform target="x" value="[CONFIGURATION.count] == 5 ? 364 : (536)" />
-    <Transform target="y" value="[CONFIGURATION.count] == 5 ? 252 : (536)" />
-<ListConfiguration id="shortcut5">
-<ListOption id="store">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.android.vending" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_store" />
-    </PartImage>
-</ListOption>
-<ListOption id="listen">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.shazam.android" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_listen" />
-    </PartImage>
-</ListOption>
-<ListOption id="music">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.apps.youtube.music" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_music" />
-    </PartImage>
-</ListOption>
-<ListOption id="map">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.apps.maps" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_map" />
-    </PartImage>
-</ListOption>
-<ListOption id="wallet">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.apps.walletnfcrel" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_wallet" />
-    </PartImage>
-</ListOption>
-<ListOption id="launcher">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.xiaomi.wearos.sysui/com.google.android.clockwork.sysui.experiences.globallauncher.AllAppsLauncherActivity" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_launcher" />
-    </PartImage>
-</ListOption>
-<ListOption id="recorder">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.xiaomi.recorder" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_recorder" />
-    </PartImage>
-</ListOption>
-<ListOption id="compass">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.xiaomi.wearcompass" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_compass" />
-    </PartImage>
-</ListOption>
-<ListOption id="soundcloud">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.soundcloud.android" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_soundcloud" />
-    </PartImage>
-</ListOption>
-<ListOption id="gmail">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.gm" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_gmail" />
-    </PartImage>
-</ListOption>
-<ListOption id="keep">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.keep" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_keep" />
-    </PartImage>
-</ListOption>
-<ListOption id="messages">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.google.android.apps.messaging" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_messages" />
-    </PartImage>
-</ListOption>
-<ListOption id="camera">
-    <PartDraw x="0" y="0" width="70" height="70">
-        <Launch target="com.xiaomi.wear.camera" />
-        <Ellipse x="0" y="0" width="70" height="70"><Fill color="[CONFIGURATION.flavor.10]" /></Ellipse>
-    </PartDraw>
-    <PartImage x="19" y="19" width="32" height="32" tintColor="[CONFIGURATION.flavor.1]">
-        <Image resource="ic_camera" />
-    </PartImage>
-</ListOption>
-</ListConfiguration>
-</Group>
 </Group>
     </Scene>
 </WatchFace>

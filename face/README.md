@@ -10,10 +10,10 @@ A digital Wear OS face in [Ma no Iro](https://github.com/ken-kuro/ma-no-iro), dr
 | --- | --- |
 | 1 | The time. The cursor is lit on even seconds. |
 | 2 | `date("Wed 23 Dec")` |
-| 3 | `temp(28.5) batt(98)`: the current temperature from Xiaomi Weather and the watch battery. The decimal is shown as received, and a reading ending in `.0` is shown whole. |
-| 4 | `next("title")` on up to three lines, then `at("time")`: the next calendar event. |
+| 3, 4 | The readings, one line or two. `temp(28.5)` is the current temperature from Xiaomi Weather: the decimal is shown as received, and a reading ending in `.0` is shown whole. `batt`, `steps` and `bpm` are the watch’s own battery level, step count and heart rate. |
+| last | `next("title")`, then `at("time")`: the next calendar event. The title has up to three lines, or two under two lines of readings. |
 
-A missing value reads `null`. Tapping line 2 or 3 opens the weather app, and tapping the event opens the calendar. Up to five discs on the lower arc open apps. The design was agreed as mockups in [design/faces.html](../design/faces.html), written by `tools/gen-design-board.py`.
+A missing value reads `null`. Tapping the date opens the weather app, and tapping the event opens the calendar. Two to five discs on the lower arc open apps. The design was agreed as mockups in [design/faces.html](../design/faces.html), written by `tools/gen-design-board.py`.
 
 ## Install
 
@@ -41,16 +41,24 @@ A debug build and a release build are signed differently, so uninstall one befor
 Long-press the face and open its settings.
 
 - **Flavor.** Kuromurasaki (default) or Byakuroku. The label has no room for the full names.
-- **Shortcuts.** How many discs to show: 5 (default), 4, 3 or 2.
-- **Shortcut 1 to 5.** The app each disc opens, left to right. The defaults are Play Store, Shazam, YouTube Music, Maps and Wallet. The others are App launcher, Recorder, Compass, SoundCloud, Gmail, Keep, Messages and Camera.
-- **Weather.** On the Complications page, tap the outlined lines to choose where line 3 gets its text. Xiaomi Weather is the default.
+- **Shortcuts.** A set of discs, left to right:
+  - Daily (default): Play Store, Shazam, YouTube Music, Maps, Wallet
+  - Music: Shazam, YouTube Music, SoundCloud
+  - Out: Maps, Wallet, Camera, Compass
+  - Notes: Gmail, Keep, Messages, Recorder
+  - Minimal: App launcher, Wallet
+- **Readings.** What lines 3 and 4 show:
+  - Essentials (default): `temp batt`
+  - Day: `temp batt`, then `steps bpm`
+  - Activity: `steps bpm`, then `batt`
+  - Battery: `batt`
 - **Blinking cursor.** Off leaves the cursor lit.
 - **Line numbers.** Off removes the gutter.
 - **Event in always-on.** Off hides the event when the screen dims.
 
-Line 3 reads Xiaomi Weather’s packed text and shows its temperature. From any other source it shows the text as received when it is five characters or fewer, such as `28°`, and `temp(null)` otherwise. The face cannot tell which source the line has, so the word `temp` stays whatever is chosen. The event line is fixed to the next calendar event.
+The temperature is fixed to Xiaomi Weather and the event to the next calendar event; neither is chosen on the watch. `temp(null)` means Xiaomi Weather’s text was missing or not in the form the face expects.
 
-To add an app, add it to `tools/udewa_apps.py` with its package and a line glyph, then run `tools/gen-face-icons.py` and `tools/gen-face.py`.
+Sets are tables in the source, so the watch’s settings stay short. To change a set or add one, edit `SETS` in `tools/udewa_apps.py` or `READING_SETS` in `tools/udewa_readings.py` and run `tools/gen-face.py`. To add an app, add it to `APPS` with its package and a line glyph, and also run `tools/gen-face-icons.py`. [AGENTS.md](../AGENTS.md) walks through rebuilding the face for another watch.
 
 ## Remove
 
@@ -71,9 +79,9 @@ The face is drawn as an editor buffer, so it uses the palette’s editor roles d
 | Ground | `base` |
 | Band behind the time | `hl_med` |
 | Time | `text` |
-| Function names: `date`, `temp`, `batt`, `next`, `at` | `function` |
+| Function names: `date`, `temp`, `batt`, `steps`, `bpm`, `next`, `at` | `function` |
 | Strings: the date, the event | `string` |
-| Numbers: temperature, battery | `special` |
+| Numbers: the readings | `special` |
 | `null`, for a missing value | `keyword` |
 | Brackets and quotes | `subtle` |
 | Line numbers | `muted` |
@@ -97,21 +105,23 @@ Two points depart from Ma no Iro as written.
 | --- | --- |
 | ![Kuromurasaki always-on](screenshots/kuromurasaki-ambient.png) | ![Byakuroku always-on](screenshots/byakuroku-ambient.png) |
 
-- Each of the thirteen apps opens from a disc, including the app launcher.
-- Layouts with five, three and two shortcuts.
+- The watch’s editor has four pages: Flavor, Shortcuts, Readings and the options. Turning the crown steps through the five shortcut sets and the four readings sets, and the face follows each time, including the event moving down a line and its number changing from 4 to 5.
+- The Day readings on the real face in active and always-on mode, with live steps and heart rate.
+- A disc tap opens its app (Maps, from the Daily set). In an earlier build with one page per disc, each of the thirteen apps opened.
 - Tapping the date opens Xiaomi Weather, and tapping the event opens the calendar.
-- The watch’s editor: all nine pages open with the right defaults. Turning the crown changes the count through 5, 4, 3 and 2 and each shortcut’s app, and the face follows. The three toggles work. On the Complications page, another source can be chosen for line 3 and Xiaomi Weather chosen back.
 
 The editor is the watch’s own, so some of it cannot be changed from here:
 
-- Each list shows the app’s name only, without its icon. The disc on the face behind it shows the icon.
+- Each list shows names only. The face behind it shows the discs.
 - The name label sits over the lowest discs.
 - The editor closes after about ten seconds without input.
 
 Not yet checked on this layout:
 
 - A day with no event.
+- `bpm(null)` off the wrist. Before the fix the line read `bpm()` there; the fixed build has only been seen on the wrist.
+- The Byakuroku flavor with two lines of readings.
 
-An event title long enough to wrap was checked: it runs over three lines and is cut with `...`, losing its closing `")`.
+An event title long enough to wrap was checked: it runs over three lines and is cut with `...`, losing its closing `")`. That was with one line of readings.
 
 Temperature readings were checked on the watch: decimals, whole numbers, negatives, zero, three digits and a missing reading.

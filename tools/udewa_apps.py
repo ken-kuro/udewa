@@ -1,7 +1,7 @@
 """The apps a shortcut can open: one table shared by the face, its icons and the design board.
 
 Each entry is key: (name, launch target, line glyph on a 24 unit grid). A target is a package,
-or package/activity. The first five are the default shortcuts, in order.
+or package/activity. SETS groups the apps into the rows of shortcuts the wearer chooses between.
 """
 
 APPS = {
@@ -32,8 +32,16 @@ APPS = {
     'camera': ('Camera', 'com.xiaomi.wear.camera',
         '<path d="M4 8h3l1.500-2.500h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.500" r="3.500"/>'),
 }
-DEFAULTS = ('store', 'listen', 'music', 'map', 'wallet')
-# Clock angles of the shortcuts for each count the wearer can choose.
+# Shortcut sets: key: (name, apps left to right). A set has two to five apps. The first set is the default.
+SETS = {
+    'daily': ('Daily', ('store', 'listen', 'music', 'map', 'wallet')),
+    'music': ('Music', ('listen', 'music', 'soundcloud')),
+    'out': ('Out', ('map', 'wallet', 'camera', 'compass')),
+    'notes': ('Notes', ('gmail', 'keep', 'messages', 'recorder')),
+    'minimal': ('Minimal', ('launcher', 'wallet')),
+}
+DEFAULTS = next(iter(SETS.values()))[1]
+# Clock angles of the shortcuts for each number of apps in a set.
 ANGLES = {5: (252, 216, 180, 144, 108), 4: (234, 198, 162, 126), 3: (216, 180, 144), 2: (204, 156)}
 RING = 175      # radius the shortcuts sit on
 BUBBLE = 70

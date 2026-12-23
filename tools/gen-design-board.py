@@ -8,7 +8,8 @@ Colours are Ma no Iro 0.4.1 tokens.
 import math
 import pathlib
 
-from udewa_apps import ANGLES, APPS, BUBBLE, DEFAULTS, RING
+from udewa_apps import ANGLES, APPS, BUBBLE, DEFAULTS, RING, SETS
+from udewa_readings import READING_SETS, READINGS
 
 C = 233            # centre of the display
 
@@ -24,7 +25,9 @@ def call(name, arg, role='string'):
 
 NULL = '<span class="kw">null</span>'
 DATE = call('date', '"Thu 26 Dec"')
-STATUS = call('temp', '29', 'num') + ' ' + call('batt', '86', 'num')
+
+
+READINGS_HTML = {key: call(word, sample, 'num') for key, (word, _, sample, _) in READINGS.items()}
 
 
 def event(title='Design review', at='18:30–19:30'):
@@ -33,7 +36,10 @@ def event(title='Design review', at='18:30–19:30'):
     return f'<div class="title">{call("next", f"&quot;{title}&quot;")}</div><div>{call("at", f"&quot;{at}&quot;")}</div>'
 
 
-NUMBERS = ''.join(f'<div class="ln" style="top: {y}px">{n}</div>' for n, y in ((1, 82), (2, 142), (3, 170), (4, 202)))
+def numbers(rows):
+    """Line numbers: the time, the date, the readings, then the event."""
+    tops = [82, 142] + [170 + 28 * i for i in range(rows)] + [174 + 28 * rows]
+    return ''.join(f'<div class="ln" style="top: {y}px">{n}</div>' for n, y in enumerate(tops, 1))
 
 
 def ground(count):
@@ -44,34 +50,29 @@ def ground(count):
             'fill="none" stroke="var(--overlay)" stroke-width="2"/></svg>')
 
 
-def face(ev=None, count=5):
+def face(ev=None, apps=DEFAULTS, readings='essentials'):
+    count, rows = len(apps), READING_SETS[readings][1]
+    status = ''.join('<br>' + ' '.join(READINGS_HTML[key] for key in row) for row in rows)
     bubbles = ''
-    for glyph, angle in zip(DEFAULTS, ANGLES[count]):
+    for glyph, angle in zip(apps, ANGLES[count]):
         x, y = point(angle, RING)
         bubbles += (f'<div class="bubble active" style="left: {x - BUBBLE / 2:.0f}px; top: {y - BUBBLE / 2:.0f}px">'
                     f'<svg width="32" height="32"><use href="#g-{glyph}"/></svg></div>')
     return f'''{ground(count)}
-<div class="buffer">{NUMBERS}
+<div class="buffer">{numbers(len(rows))}
 <div class="time">10:08</div>
 <div class="cursor active"></div>
-<div class="code" style="top: 142px">{DATE}<br>{STATUS}</div>
-<div class="code event" style="top: 202px">{ev or event()}</div>
+<div class="code" style="top: 142px">{DATE}{status}</div>
+<div class="code event rows{len(rows)}" style="top: {174 + 28 * len(rows)}px">{ev or event()}</div>
 </div>
 {bubbles}'''
 
 
-def mini(mark=None):
-    """The face as the watch's editor previews it, with one shortcut marked."""
-    ring = ''
-    if mark is not None:
-        x, y = point(ANGLES[5][mark], RING)
-        ring = f'<div class="mark" style="left: {x - 45:.0f}px; top: {y - 45:.0f}px"></div>'
-    return f'<div class="mini">{face()}{ring}</div>'
-
-
-def page(title, value, index, mark=None):
-    dots = ''.join(f'<i class="{"on" if i == index else ""}"></i>' for i in range(8))
-    return f'{mini(mark)}<div class="ui value">{title}<b>{value}</b></div><div class="ui dots">{dots}</div>'
+def page(title, value, index, **shown):
+    """A setup page: the face as the watch's editor previews it, the setting's name and its value."""
+    dots = ''.join(f'<i class="{"on" if i == index else ""}"></i>' for i in range(4))
+    return (f'<div class="mini">{face(**shown)}</div><div class="ui value">{title}<b>{value}</b></div>'
+            f'<div class="ui dots">{dots}</div>')
 
 
 def picker(title, rows, chosen):
@@ -87,8 +88,8 @@ def glyph(key, size=30):
 
 SWATCH = '<svg width="30" height="30"><circle cx="15" cy="15" r="13" fill="{0}" stroke="#555555" stroke-width="1.500"/><circle cx="15" cy="15" r="5" fill="{1}"/></svg>'
 FLAVOR_ROWS = [(SWATCH.format('#141414', '#98fc70'), 'Kuromurasaki'), (SWATCH.format('#f7f7f7', '#90039f'), 'Byakuroku')]
-APP_ROWS = [(glyph(key), name) for key, (name, _, _) in APPS.items()]
-COUNT_ROWS = [('', str(n)) for n in (5, 4, 3, 2)]
+SET_ROWS = [(glyph(apps[0]), name) for name, apps in SETS.values()]
+READING_ROWS = [('', name) for name, _ in READING_SETS.values()]
 OPTIONS = '<div class="ui heading">Options</div><div class="ui list">' + ''.join(
     f'<div class="item"><span>{name}</span><i class="toggle{" on" if on else ""}"></i></div>'
     for name, on in (('Blinking cursor', True), ('Line numbers', True), ('Event in always-on', True))) + '</div>'
@@ -96,12 +97,24 @@ APP_GRID = '<div class="apps">' + ''.join(
     f'<figure><div class="bubble kuro" style="position: static">{glyph(key, 32)}</div><figcaption>{name}</figcaption></figure>'
     for key, (name, _, _) in APPS.items()) + '</div>'
 
+SET_LIST = ''.join(f'<li><b>{name}</b>: {", ".join(APPS[key][0] for key in keys)}</li>' for name, keys in SETS.values())
+
 SECTIONS = [
     ('The face',
-     'An editor buffer on a round screen. Line one is the time, and the seed is its cursor. Then the date, the temperature and battery, '
-     'and the next event, which fills the space inside the ring. Code is set at 19 px. Five 70 px shortcuts ring the lower edge. '
+     'An editor buffer on a round screen. Line one is the time, and the seed is its cursor. Then the date, the readings, '
+     'and the next event, which fills the space inside the ring. Code is set at 19 px. Up to five 70 px shortcuts ring the lower edge. '
      'Always-on has no shortcuts, so the buffer moves down to the middle of the screen.',
      [('kuro byaku aod', '', face())]),
+    ('The readings',
+     'Each reading has its own word. A readings set fills one line or two, with up to two readings on a line. '
+     'With two lines the event starts one line lower, and its title has two lines instead of three. '
+     'Temperature comes from Xiaomi Weather; steps, heart rate and battery are built into the watch. '
+     'A reading with no value, such as heart rate off the wrist, reads <code>null</code>.',
+     [('kuro', 'Essentials (default)', face(readings='essentials')),
+      ('kuro byaku aod', 'Day', face(readings='day')),
+      ('kuro', 'Activity', face(readings='activity')),
+      ('kuro', 'Battery', face(readings='battery')),
+      ('kuro', 'Day, long event', face(readings='day', ev=event('Quarterly planning with the platform team', '09:00–10:30')))]),
     ('The event',
      'The event has four lines: up to three for the title, about forty-five characters, then the time. '
      'A longer title ends in an ellipsis, and no event reads <code>next(null)</code>.',
@@ -110,19 +123,20 @@ SECTIONS = [
       ('aod', 'Long', face(ev=event('Quarterly planning with the platform team', '09:00–10:30'))),
       ('byaku', 'Too long', face(ev=event('Dinner with Minh and Thao at the new place on Nguyen Hue street', '19:00–21:00')))]),
     ('The shortcuts',
-     'Each position can be set to any app in this list, and every app has an icon drawn in the palette. The first five are the defaults. App launcher opens the app list, as the top button does. '
-     'The number of shortcuts can be five, four, three or two.' + APP_GRID,
-     [('kuro', f'{n} shortcuts', face(count=n)) for n in (5, 4, 3, 2)]),
+     'Shortcuts are chosen as a set: a named row of two to five discs. Every app has an icon drawn in the palette. '
+     'A set that is not listed is added to the sets table and the face is rebuilt.'
+     f'<ul>{SET_LIST}</ul>' + APP_GRID,
+     [('kuro', name, face(apps=keys)) for name, keys in SETS.values()]),
     ('Setup',
-     'Eight pages, swiped sideways: the flavor, the number of shortcuts, one page for each shortcut with its disc marked, and the options. '
-     'Tapping a page opens its list. The weather and event lines are fixed, so they have no page. '
+     'Four pages, swiped sideways: the flavor, the shortcut set, the readings set and the options. '
+     'Turning the crown changes the value and the face behind follows; tapping a page opens its list. '
      'The watch draws these screens itself, so this shows what they hold, not exactly how they look.',
      [('kuro', 'Page 1', page('Flavor', 'Kuromurasaki', 0)),
-      ('kuro', 'Page 2', page('Shortcuts', '5', 1)),
-      ('kuro', 'Its list', picker('Shortcuts', COUNT_ROWS, 0)),
-      ('kuro', 'Page 3', page('Shortcut 1', 'Play Store', 2, mark=0)),
-      ('kuro', 'Its list', picker('Shortcut 1', APP_ROWS, 0)),
-      ('kuro', 'Page 8', OPTIONS)]),
+      ('kuro', 'Page 2', page('Shortcuts', 'Music', 1, apps=SETS['music'][1])),
+      ('kuro', 'Its list', picker('Shortcuts', SET_ROWS, 1)),
+      ('kuro', 'Page 3', page('Readings', 'Day', 2, readings='day')),
+      ('kuro', 'Its list', picker('Readings', READING_ROWS, 1)),
+      ('kuro', 'Page 4', OPTIONS)]),
 ]
 
 PAGE = '''<!doctype html>
@@ -143,6 +157,7 @@ h1 { font-size: 28px; font-weight: 500; margin: 0; }
 section { margin-top: 64px; }
 h2 { font-size: 22px; font-weight: 500; margin: 0 0 6px; }
 section > .text { margin: 0 0 24px; max-width: 78ch; color: #9a9a9a; line-height: 1.5; }
+section > .text ul { margin: 12px 0 0; padding-left: 20px; } section > .text b { color: #cfcfcf; font-weight: 500; }
 code { font-family: 'JetBrains Mono', monospace; font-size: .92em; color: #cfcfcf; }
 .row { display: flex; flex-wrap: wrap; gap: 28px; }
 figure { margin: 0; }
@@ -171,6 +186,7 @@ figcaption { text-align: center; margin-top: 6px; font-size: 14px; color: #8a8a8
 .code { left: 110px; font-size: 19px; line-height: 28px; white-space: nowrap; color: var(--subtle); }
 .event { width: 250px; white-space: normal; }
 .event .title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.event.rows2 .title { -webkit-line-clamp: 2; }
 .fn { color: var(--function); } .string { color: var(--string); } .num { color: var(--number); } .kw { color: var(--keyword); }
 .ln { left: 66px; width: 26px; text-align: right; font-size: 15px; line-height: 28px; color: var(--muted); }
 .bubble { width: 70px; height: 70px; border-radius: 50%; background: var(--overlay); display: flex; align-items: center; justify-content: center; }
@@ -180,7 +196,6 @@ figcaption { text-align: center; margin-top: 6px; font-size: 14px; color: #8a8a8
 /* Setup screens, drawn by the watch in its own type. */
 .mini { left: 98px; top: 44px; width: 466px; height: 466px; transform: scale(.58); transform-origin: 0 0; border-radius: 50%; overflow: hidden; background: var(--ground); outline: 3px solid var(--overlay); }
 .mini > * { position: absolute; }
-.mark { width: 90px; height: 90px; border-radius: 50%; border: 4px solid var(--text); }
 .ui { font-family: Inter, sans-serif; width: 466px; text-align: center; }
 .value { top: 330px; font-size: 19px; line-height: 26px; color: var(--muted); }
 .value b { display: block; font-size: 24px; line-height: 32px; font-weight: 500; color: var(--text); }

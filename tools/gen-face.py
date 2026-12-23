@@ -4,6 +4,8 @@
 Every colour in the output comes from the palette, with one documented
 exception: the ambient ground is pure black (see AMBIENT_GROUND).
 
+The shortcut apps and sets come from udewa_apps.py, the readings from udewa_readings.py.
+
     python3 tools/gen-face.py            write watchface.xml and strings.xml
     python3 tools/gen-face.py --check    fail if the committed files have drifted
 """
@@ -15,7 +17,8 @@ import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from udewa_apps import ANGLES, APPS, BUBBLE, DEFAULTS, RING
+from udewa_apps import ANGLES, APPS, BUBBLE, RING, SETS
+from udewa_readings import READING_SETS, READINGS, SLOT
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_PALETTE = ROOT.parent / "design-system" / "ma-no-iro" / "palette.json"
@@ -85,7 +88,7 @@ def color(role):
 
 
 def attr(expression):
-    return escape(expression, {"'": "&apos;"})
+    return escape(expression, {"'": "&apos;", '"': "&quot;"})
 
 
 # --- Xiaomi Weather reading ---------------------------------------------------
@@ -101,10 +104,6 @@ VALID = f"{LONG_ENOUGH} && {ANY_OK}"
 NEGATIVE = f'(subText({T}, 0, 1) == "-")'
 NEGATIVE_ZERO = f'(subText({T}, 0, 5) == "-0.0/")'
 SIGN = f'({NEGATIVE} && !{NEGATIVE_ZERO}) ? "−" : ""'
-
-
-# The longest text from another source that still fits beside the battery.
-OTHER_MAX = 5
 
 
 def digits():
@@ -188,7 +187,51 @@ def quoted(name, value):
 
 NULL = ("keyword", "null")
 # The space is a template parameter: a literal space at the edge of a run is dropped.
-BATTERY = [run("subtle", "%s", '" "')] + call("batt", "number", "%s", "[BATTERY_PERCENT]")
+SPACE = [run("subtle", "%s", '" "')]
+# True when the chosen readings set has two lines. The event then starts one line lower.
+TWO_ROWS = " || ".join(f'[CONFIGURATION.readings] == "{key}"' for key, (_, rows) in READING_SETS.items() if len(rows) == 2) or "0 == 1"
+for _key, (_name, _rows) in READING_SETS.items():
+    assert 1 <= len(_rows) <= 2 and all(1 <= len(row) <= 2 for row in _rows), _key
+    assert sum(any(READINGS[k][1] == SLOT for k in row) for row in _rows) <= 1, _key
+
+
+def shifted(content, expression, dy=LINE, w=SIZE, h=SIZE):
+    """Content moved down by dy while the expression holds."""
+    return (f'<Group name="shift" x="0" y="0" width="{w}" height="{h}">'
+            f'<Transform target="y" value="{attr(f"({expression}) ? {dy} : 0")}" />\n{content}</Group>\n')
+
+
+def shown_if(content, expression):
+    return (f'<Group name="shown" x="0" y="0" width="{SIZE}" height="{SIZE}">'
+            f'<Transform target="alpha" value="{attr(f"({expression}) ? 255 : 0")}" />\n{content}</Group>\n')
+
+
+def readings_row(keys, slot_value=None, absent=()):
+    """One line of readings as runs. slot_value is the runs for the wired-in reading, or None for null.
+    The readings in `absent` are written as null."""
+    runs = []
+    for key in keys:
+        word, source, _, _ = READINGS[key]
+        if runs:
+            runs += SPACE
+        if source == SLOT:
+            runs += call(word, *(slot_value or NULL))
+        elif key in absent:
+            runs += call(word, *NULL)
+        else:
+            runs += call(word, "number", "%s", source)
+    return runs
+
+
+def readings_line(x, y, w, keys, slot_value=None, absent=(), settled=()):
+    """A line of readings, with null for each reading that has no value just now."""
+    for key in keys:
+        present = READINGS[key][3]
+        if present and key not in settled:
+            has = readings_line(x, y, w, keys, slot_value, absent, settled + (key,))
+            lacks = readings_line(x, y, w, keys, slot_value, absent + (key,), settled + (key,))
+            return condition(present, has, lacks)
+    return line(x, y, w, readings_row(keys, slot_value, absent))
 
 
 # --- The buffer --------------------------------------------------------------
@@ -229,33 +272,44 @@ def slot_size(w, h):
     return w + AMBIENT_SHIFT[0], h + AMBIENT_SHIFT[1]
 
 
-def weather_slot(source):
-    """temp(n) batt(n). The battery is drawn inside the slot so it follows the reading's width.
-    Xiaomi Weather is the default source and its packed text is parsed. The source can be changed
-    in the editor; any other short text is shown as received.
-    The slot starts at the date line, so tapping either line opens the weather app."""
+def readings(source):
+    """Lines 3 and 4. The chosen set decides what is on them.
+
+    Built-in readings are plain text. A line with the temperature is drawn again inside the weather
+    slot, over the null version underneath, so the readings after it follow its width. The slot starts
+    at the date line, so tapping the date opens the weather app."""
     y, w = ROWS["date"], SIZE - X - 48
-    sw, sh = slot_size(w, LINE * 2)
-    reading = line(0, LINE, w, call("temp", "number", "%s%s", SIGN, digits()) + BATTERY)
-    missing = line(0, LINE, w, call("temp", *NULL) + BATTERY)
-    # Another source: its short text as received, when it is short enough for the line.
-    other = line(0, LINE, w, call("temp", "number", "%s", T) + BATTERY)
-    received = condition(f"textLength({T}) > 0 && textLength({T}) <= {OTHER_MAX}", other, missing)
-    return f"""{line(X, ROWS['status'], w, call("temp", *NULL) + BATTERY)}<ComplicationSlot slotId="0" displayName="slot_weather" x="{X}" y="{y}" width="{sw}" height="{sh}"
-    supportedTypes="SHORT_TEXT EMPTY" isCustomizable="TRUE">
+    sw, sh = slot_size(w, LINE * 3)
+    plain = inside = ""
+    for key, (_, rows) in READING_SETS.items():
+        under = over = ""
+        for r, keys in enumerate(rows):
+            under += readings_line(X, ROWS["status"] + LINE * r, w, keys)
+            if any(READINGS[k][1] == SLOT for k in keys):
+                at = LINE * (1 + r)
+                valid = readings_line(0, at, w, keys, ("number", "%s%s", SIGN, digits()))
+                over = cover(at, w, LINE) + condition(VALID, valid, readings_line(0, at, w, keys))
+        plain += f'<ListOption id="{key}">\n{under}</ListOption>\n'
+        inside += f'<ListOption id="{key}">\n{over}</ListOption>\n'
+    return f"""<ListConfiguration id="readings">
+{plain}</ListConfiguration>
+<ComplicationSlot slotId="0" displayName="slot_weather" x="{X}" y="{y}" width="{sw}" height="{sh}"
+    supportedTypes="SHORT_TEXT EMPTY" isCustomizable="FALSE">
     <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"
         primaryProvider="{source}" primaryProviderType="SHORT_TEXT" />
     <BoundingBox x="0" y="0" width="{sw}" height="{sh}" />
     <Complication type="SHORT_TEXT">
         <Group name="reading" x="0" y="0" width="{sw}" height="{sh}">
-{cover(LINE, w, LINE)}{condition(VALID, reading, received)}        </Group>
+<ListConfiguration id="readings">
+{inside}</ListConfiguration>
+        </Group>
     </Complication>
 </ComplicationSlot>
 """
 
 
-def event_lines(name, when, ambient):
-    """next("title") on one to three lines, then at("time") on the line after."""
+def event_lines(name, when, ambient, most=3):
+    """next("title") on one to `most` lines, then at("time") on the line after."""
     def block(lines):
         at = line(0, LINE * lines, WIDTH, quoted("at", when), ambient=ambient)
         return line(0, 0, WIDTH, quoted("next", name), lines, ambient=ambient) + condition(f"textLength({when}) > 0", at, "")
@@ -263,25 +317,30 @@ def event_lines(name, when, ambient):
     # Monospaced, so the lines a title needs follow from its length. Wrapping at words can
     # need one line more than this allows; the title then ends in an ellipsis.
     room = COLUMNS - len('next("")')
-    return condition(f"textLength({name}) <= {room}", block(1),
-                     condition(f"textLength({name}) <= {room + COLUMNS - 2}", block(2), block(3)))
+    longest = block(2) if most == 2 else condition(f"textLength({name}) <= {room + COLUMNS - 2}", block(2), block(3))
+    return condition(f"textLength({name}) <= {room}", block(1), longest)
 
 
 def event_slot():
-    """The next event. With no event, next(null) shows through from underneath."""
+    """The next event. With no event, next(null) shows through from underneath.
+    Under two lines of readings it starts one line lower and its title has two lines, not three."""
     y, h = ROWS["event"], LINE * 4
     sw, sh = slot_size(WIDTH, h)
 
+    def lines(name, when, ambient):
+        lower = (f'<Group name="lower" x="0" y="{LINE}" width="{sw}" height="{sh - LINE}">\n'
+                 f'{event_lines(name, when, ambient, most=2)}</Group>\n')
+        return condition(TWO_ROWS, lower, event_lines(name, when, ambient))
+
     def body(name, when):
-        shown = event_lines(name, when, True)
-        hidden_in_ambient = event_lines(name, when, False)
+        covers = condition(TWO_ROWS, cover(LINE, WIDTH, h - LINE), cover(0, WIDTH, h))
         return f"""<Group name="event" x="0" y="0" width="{sw}" height="{sh}">
-{cover(0, WIDTH, h)}{boolean("ambientEvent", shown, hidden_in_ambient)}</Group>
+{covers}{boolean("ambientEvent", lines(name, when, True), lines(name, when, False))}</Group>
 """
 
-    empty = boolean("ambientEvent",
-                    line(X, y, WIDTH, call("next", *NULL)),
-                    line(X, y, WIDTH, call("next", *NULL), ambient=False))
+    empty = shifted(boolean("ambientEvent",
+                            line(X, y, WIDTH, call("next", *NULL)),
+                            line(X, y, WIDTH, call("next", *NULL), ambient=False)), TWO_ROWS)
     return f"""{empty}<ComplicationSlot slotId="1" displayName="slot_event" x="{X}" y="{y}" width="{sw}" height="{sh}"
     supportedTypes="LONG_TEXT SHORT_TEXT EMPTY" isCustomizable="FALSE">
     <DefaultProviderPolicy defaultSystemProvider="NEXT_EVENT" defaultSystemProviderType="LONG_TEXT" />
@@ -301,92 +360,77 @@ def on_ring(angle):
     return SIZE / 2 + RING * math.sin(a), SIZE / 2 - RING * math.cos(a)
 
 
-def by_count(position, axis):
-    """Where a disc sits for each number of shortcuts. A disc that is not shown sits off the screen."""
-    d = BUBBLE
-    expression = str(SIZE + d)
-    for count, angles in ANGLES.items():
-        if position <= count:
-            at = round(on_ring(angles[position - 1])[axis] - d / 2)
-            expression = f"[CONFIGURATION.count] == {count} ? {at} : ({expression})"
-    return expression
+def shortcuts():
+    """The chosen set: a rail and its discs. Each disc draws its app's icon and opens it.
+    Absent in ambient mode.
 
-
-def shortcut(position):
-    """One disc. The wearer picks its app; the face draws that app's icon and opens it.
-
-    Each list appears once and the disc moves with the count. Repeating the lists inside the
-    count's options left the watch drawing the old layout after the count changed."""
+    The set is one list drawn once. Lists nested inside another list's options left the watch
+    drawing the old layout after a change."""
+    alpha, variant = hide_in(True)
     d, inset = BUBBLE, (BUBBLE - ICON) // 2
-    cx, cy = on_ring(ANGLES[5][position - 1])
-    apps = ""
-    for key, (_, target, _) in APPS.items():
-        apps += f"""<ListOption id="{key}">
+    options = ""
+    for key, (_, apps) in SETS.items():
+        angles = ANGLES[len(apps)]
+        discs = ""
+        for app, angle in zip(apps, angles):
+            cx, cy = on_ring(angle)
+            discs += f"""<Group name="{app}" x="{round(cx - d / 2)}" y="{round(cy - d / 2)}" width="{d}" height="{d}">
     <PartDraw x="0" y="0" width="{d}" height="{d}">
-        <Launch target="{target}" />
+        <Launch target="{APPS[app][1]}" />
         <Ellipse x="0" y="0" width="{d}" height="{d}"><Fill color="{color('overlay')}" /></Ellipse>
     </PartDraw>
     <PartImage x="{inset}" y="{inset}" width="{ICON}" height="{ICON}" tintColor="{color('text')}">
-        <Image resource="ic_{key}" />
+        <Image resource="ic_{app}" />
     </PartImage>
-</ListOption>
-"""
-    return f"""<Group name="shortcut{position}" x="{round(cx - d / 2)}" y="{round(cy - d / 2)}" width="{d}" height="{d}">
-    <Transform target="x" value="{attr(by_count(position, 0))}" />
-    <Transform target="y" value="{attr(by_count(position, 1))}" />
-<ListConfiguration id="shortcut{position}">
-{apps}</ListConfiguration>
 </Group>
 """
-
-
-def shortcuts():
-    """The rail, whose length follows the number of shortcuts, and the discs. Absent in ambient mode."""
-    alpha, variant = hide_in(True)
-    rails = ""
-    for count, angles in ANGLES.items():
-        rails += f"""<ListOption id="{count}">
+        options += f"""<ListOption id="{key}">
 <PartDraw x="0" y="0" width="{SIZE}" height="{SIZE}">
     <Arc centerX="{SIZE / 2}" centerY="{SIZE / 2}" width="{RING * 2}" height="{RING * 2}" startAngle="{angles[-1] - 12}" endAngle="{angles[0] + 12}" direction="CLOCKWISE">
         <Stroke color="{color('overlay')}" thickness="2" />
     </Arc>
 </PartDraw>
-</ListOption>
+{discs}</ListOption>
 """
-    discs = "".join(shortcut(position) for position in range(1, 6))
     return f"""<Group name="shortcuts" x="0" y="0" width="{SIZE}" height="{SIZE}" {alpha}>{variant}
-<ListConfiguration id="count">
-{rails}</ListConfiguration>
-{discs}</Group>
+<ListConfiguration id="shortcuts">
+{options}</ListConfiguration>
+</Group>
 """
 
 
 # --- Files -------------------------------------------------------------------
 
-def configurations(palette, default_flavor, defaults, count):
+def configurations(palette, default_flavor, default_set, default_readings):
     slug = palette["slug"]
     flavors = "".join(
         f'\n            <ColorOption id="{slug}-{name}" displayName="flavor_{name}" colors="{flavor_colors(palette["flavors"][name], name)}" />'
         for name in TOKENS)
-    counts = "".join(f'\n            <ListOption id="{n}" displayName="count_{n}" />' for n in ANGLES)
-    apps = "".join(f'\n            <ListOption id="{key}" displayName="app_{key}" icon="ic_{key}" />' for key in APPS)
-    positions = "".join(
-        f'\n        <ListConfiguration id="shortcut{i + 1}" displayName="shortcut_{i + 1}" defaultValue="{key}">{apps}\n        </ListConfiguration>'
-        for i, key in enumerate(defaults))
+    sets = "".join(f'\n            <ListOption id="{key}" displayName="set_{key}" icon="ic_{apps[0]}" />' for key, (_, apps) in SETS.items())
+    reads = "".join(f'\n            <ListOption id="{key}" displayName="readings_{key}" />' for key in READING_SETS)
     toggles = "".join(f'\n        <BooleanConfiguration id="{key}" displayName="option_{key}" defaultValue="TRUE" />' for key in OPTIONS)
     return f"""<UserConfigurations>
         <ColorConfiguration id="flavor" displayName="flavor_label" defaultValue="{slug}-{default_flavor}">{flavors}
         </ColorConfiguration>
-        <ListConfiguration id="count" displayName="count_label" defaultValue="{count}">{counts}
-        </ListConfiguration>{positions}{toggles}
+        <ListConfiguration id="shortcuts" displayName="shortcuts_label" defaultValue="{default_set}">{sets}
+        </ListConfiguration>
+        <ListConfiguration id="readings" displayName="readings_label" defaultValue="{default_readings}">{reads}
+        </ListConfiguration>{toggles}
     </UserConfigurations>"""
 
 
-def render(palette, palette_sha, default_flavor, source=XIAOMI_WEATHER, defaults=DEFAULTS, count=len(DEFAULTS)):
-    numbers = "".join(number(n, y) for n, y in ((1, 82), (2, ROWS["date"]), (3, ROWS["status"])))
+def render(palette, palette_sha, default_flavor, source=XIAOMI_WEATHER, default_set=None, default_readings=None):
+    default_set = default_set or next(iter(SETS))
+    default_readings = default_readings or next(iter(READING_SETS))
+    status, event = ROWS["status"], ROWS["event"]
+    numbers = "".join(number(n, y) for n, y in ((1, 82), (2, ROWS["date"]), (3, status)))
+    numbers += shown_if(number(4, status + LINE), TWO_ROWS)
     date = line(X, ROWS["date"], WIDTH, call("date", "string", '"%s %s %s"', "[DAY_OF_WEEK_S]", "[DAY]", "[MONTH_S]"))
-    # Line 4's number belongs to the event, which can be hidden in ambient mode.
-    four = boolean("ambientEvent", number(4, ROWS["event"]), number(4, ROWS["event"], ambient=False))
+
+    # The event's number can be hidden in ambient mode, and is 5 under two lines of readings.
+    def event_number(n, y):
+        return boolean("ambientEvent", number(n, y), number(n, y, ambient=False))
+    last = shown_if(event_number(4, event), f"!({TWO_ROWS})") + shown_if(event_number(5, event + LINE), TWO_ROWS)
     return f"""<?xml version="1.0" encoding="utf-8"?>
 <!--
   GENERATED by tools/gen-face.py. Do not edit; change the generator and rerun.
@@ -397,15 +441,15 @@ def render(palette, palette_sha, default_flavor, source=XIAOMI_WEATHER, defaults
 <WatchFace width="{SIZE}" height="{SIZE}">
     <Metadata key="CLOCK_TYPE" value="DIGITAL" />
     <Metadata key="PREVIEW_TIME" value="10:08:32" />
-    {configurations(palette, default_flavor, defaults, count)}
+    {configurations(palette, default_flavor, default_set, default_readings)}
     <Scene backgroundColor="{argb(AMBIENT_GROUND)}">
 <!-- Ground, and the band behind the current line. -->
 {rect(0, 0, SIZE, SIZE, color('ground'))}{rect(0, 58, SIZE, 78, color('line'))}<!-- Line numbers. -->
-{boolean("lineNumbers", numbers + four)}<!-- Line 1: the time, and the seed as its cursor. -->
+{boolean("lineNumbers", numbers + last)}<!-- Line 1: the time, and the seed as its cursor. -->
 {clock(True)}{clock(False)}{cursor()}<!-- Line 2: the date. -->
-{date}<!-- Line 3: temperature and battery. -->
-{weather_slot(source)}<!-- Line 4: the next event. -->
-{event_slot()}<!-- Shortcuts. -->
+{date}<!-- The next event, under the readings. -->
+{event_slot()}<!-- Lines 3 and 4: the readings. -->
+{readings(source)}<!-- Shortcuts. -->
 {shortcuts()}    </Scene>
 </WatchFace>
 """
@@ -414,10 +458,10 @@ def render(palette, palette_sha, default_flavor, source=XIAOMI_WEATHER, defaults
 def strings():
     rows = [("app_name", "Udewa"), ("flavor_label", "Flavor"),
             ("flavor_kuromurasaki", "Kuromurasaki"), ("flavor_byakuroku", "Byakuroku"),
-            ("slot_weather", "Weather"), ("slot_event", "Event"), ("count_label", "Shortcuts")]
-    rows += [(f"count_{n}", str(n)) for n in ANGLES]
-    rows += [(f"shortcut_{i + 1}", f"Shortcut {i + 1}") for i in range(len(DEFAULTS))]
-    rows += [(f"app_{key}", name) for key, (name, _, _) in APPS.items()]
+            ("slot_weather", "Weather"), ("slot_event", "Event"),
+            ("shortcuts_label", "Shortcuts"), ("readings_label", "Readings")]
+    rows += [(f"set_{key}", name) for key, (name, _) in SETS.items()]
+    rows += [(f"readings_{key}", name) for key, (name, _) in READING_SETS.items()]
     rows += [(f"option_{key}", label) for key, label in OPTIONS.items()]
     body = "".join(f'    <string name="{name}">{escape(value)}</string>\n' for name, value in rows)
     return f'<?xml version="1.0" encoding="utf-8"?>\n<!-- GENERATED by tools/gen-face.py. -->\n<resources>\n{body}</resources>\n'
@@ -429,10 +473,8 @@ def main():
     parser.add_argument("--default-flavor", choices=list(TOKENS), default="kuromurasaki")
     parser.add_argument("--fixture-source", action="store_true",
                         help="testing only: read the temperature from the Udewa fixture source")
-    parser.add_argument("--default-shortcuts", default=",".join(DEFAULTS),
-                        help="testing only: five app keys, comma separated")
-    parser.add_argument("--default-count", type=int, choices=list(ANGLES), default=len(DEFAULTS),
-                        help="testing only: number of shortcuts")
+    parser.add_argument("--default-set", choices=list(SETS), help="testing only: the shortcut set shown first")
+    parser.add_argument("--default-readings", choices=list(READING_SETS), help="testing only: the readings set shown first")
     parser.add_argument("--check", action="store_true", help="compare with the committed files")
     args = parser.parse_args()
 
@@ -440,7 +482,7 @@ def main():
     files = {
         FACE: render(json.loads(raw), hashlib.sha256(raw).hexdigest(), args.default_flavor,
                      FIXTURE if args.fixture_source else XIAOMI_WEATHER,
-                     args.default_shortcuts.split(","), args.default_count),
+                     args.default_set, args.default_readings),
         STRINGS: strings(),
     }
     for path, text in files.items():
