@@ -110,4 +110,5 @@ The editor is the watch’s own, so some of it cannot be changed from here:
 Not yet checked on this layout:
 
 - An event title long enough to wrap, and a day with no event.
-- Negative and missing temperature readings.
+
+Temperature readings were checked on the watch: decimals, whole numbers, negatives, zero, three digits and a missing reading.
