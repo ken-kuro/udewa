@@ -110,7 +110,7 @@ Two points depart from Ma no Iro as written.
 - The Day readings on the real face in both flavors, in active and always-on mode, with live steps and heart rate.
 - A disc tap opens its app (Maps, from the Daily set). In an earlier build with one page per disc, each of the thirteen apps opened.
 - Taps in every readings set: the date and a `temp` line open Xiaomi Weather, `bpm kcal` opens Mi Fitness’s heart rate page, the other fitness lines open its activity page, a `batt` line opens the weather, and the event opens the calendar, including on its first line.
-- Calories and standing hours show live values in the Workout and Desk sets.
+- Calories and standing hours show live values in the Workout and Desk sets, in active and always-on mode.
 
 The editor is the watch’s own, so some of it cannot be changed from here:
 
@@ -121,7 +121,7 @@ The editor is the watch’s own, so some of it cannot be changed from here:
 Not yet checked on this layout:
 
 - A day with no event.
-- The Workout and Desk sets in always-on mode and in Byakuroku.
+- The Workout and Desk sets in Byakuroku.
 
 An event title too long for its lines is cut with `...` and keeps its closing `")`. This was checked with three lines under one line of readings and with two lines under two.
 
