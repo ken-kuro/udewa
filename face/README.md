@@ -106,7 +106,7 @@ Two points depart from Ma no Iro as written.
 | ![Kuromurasaki always-on](screenshots/kuromurasaki-ambient.png) | ![Byakuroku always-on](screenshots/byakuroku-ambient.png) |
 
 - The watch’s editor has four pages: Flavor, Shortcuts, Readings and the options. Turning the crown steps through the five shortcut sets and the four readings sets, and the face follows each time, including the event moving down a line and its number changing from 4 to 5.
-- The Day readings on the real face in active and always-on mode, with live steps and heart rate.
+- The Day readings on the real face in both flavors, in active and always-on mode, with live steps and heart rate.
 - A disc tap opens its app (Maps, from the Daily set). In an earlier build with one page per disc, each of the thirteen apps opened.
 - Tapping the date opens Xiaomi Weather, and tapping the event opens the calendar.
 
@@ -119,9 +119,9 @@ The editor is the watch’s own, so some of it cannot be changed from here:
 Not yet checked on this layout:
 
 - A day with no event.
-- `bpm(null)` off the wrist. Before the fix the line read `bpm()` there; the fixed build has only been seen on the wrist.
-- The Byakuroku flavor with two lines of readings.
 
-An event title long enough to wrap was checked: it runs over three lines and is cut with `...`, losing its closing `")`. That was with one line of readings.
+An event title too long for its lines is cut with `...` and keeps its closing `")`. This was checked with three lines under one line of readings and with two lines under two.
+
+Heart rate reads `bpm(null)` while the watch has no reading, as it does just after the face starts.
 
 Temperature readings were checked on the watch: decimals, whole numbers, negatives, zero, three digits and a missing reading.

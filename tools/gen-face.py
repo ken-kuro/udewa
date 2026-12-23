@@ -58,6 +58,8 @@ WIDTH = 250         # width of the code column where the shortcuts flank it
 LINE = 28           # height of one code line
 CODE = 19           # code font size
 COLUMNS = 21        # characters that fit in WIDTH
+# Characters a line can lose when the text wraps at a word.
+WRAP_SLACK = 8
 ROWS = {"time": 52, "date": 142, "status": 170, "event": 202}
 # Always-on mode has no shortcuts, so everything moves to the middle of the screen.
 AMBIENT_SHIFT = (13, 46)
@@ -317,7 +319,18 @@ def event_lines(name, when, ambient, most=3):
     # Monospaced, so the lines a title needs follow from its length. Wrapping at words can
     # need one line more than this allows; the title then ends in an ellipsis.
     room = COLUMNS - len('next("")')
-    longest = block(2) if most == 2 else condition(f"textLength({name}) <= {room + COLUMNS - 2}", block(2), block(3))
+
+    # A title too long for its lines is cut here, so that it keeps its closing quote and bracket.
+    # The cut leaves room for the dots and for the space a wrap at a word can waste on each line.
+    def cut(lines):
+        keep = room + COLUMNS * (lines - 1) - len("...") - WRAP_SLACK * (lines - 1)
+        short = f'subText({name}, 0, {keep})'
+        at = line(0, LINE * lines, WIDTH, quoted("at", when), ambient=ambient)
+        runs = [run("function", "next"), run("subtle", '("'), run("string", "%s...", short), run("subtle", '")')]
+        whole = line(0, 0, WIDTH, runs, lines, ambient=ambient) + condition(f"textLength({when}) > 0", at, "")
+        return condition(f"textLength({name}) <= {keep + len('...')}", block(lines), whole)
+
+    longest = cut(2) if most == 2 else condition(f"textLength({name}) <= {room + COLUMNS - 2}", block(2), cut(3))
     return condition(f"textLength({name}) <= {room}", block(1), longest)
 
 
